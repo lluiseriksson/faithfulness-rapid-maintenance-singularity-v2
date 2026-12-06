@@ -1,0 +1,32 @@
+{
+  "seed": 20261206,
+  "soft_boundary_plateau_rel_errors_at_t_1e-9": {
+    "eps_1e-08": 0.002628102785276695,
+    "eps_1e-06": 3.617996000367865e-05,
+    "eps_1e-04": 6.12073603156897e-07,
+    "eps_1e-02": 3.175530235657651e-08
+  },
+  "faithful_family_normalized_at_t_1e-12": {
+    "alpha_0.25": 0.226903956862211,
+    "alpha_0.5": 0.4775602176327404,
+    "alpha_1": 0.9718354446857378,
+    "alpha_1.5": 1.0517540834763415,
+    "alpha_2": 1.0517598235207852
+  },
+  "dirac_form_factor_Omega_1_R_0.5": {
+    "bhat_Omega": 0.05437047915129345,
+    "sinc_lower_bound": 0.958851077208406,
+    "J_gR_Omega": 9.378682718023842e-12,
+    "ratio_hR_to_DR": 2.0
+  },
+  "complex_lamb_shift_volterra_check": {
+    "lambda": 0.05,
+    "Gamma": 1.2435233160621761,
+    "Delta": -0.3626943005181347,
+    "M0": 1.057451184474996,
+    "M1": 0.88120932039583,
+    "max_cb_proxy_over_thm62_bound": 0.37044503142450613,
+    "bound_holds_everywhere": true
+  },
+  "zeno_t2_ratio_to_analytic": 0.9999798901093365
+}

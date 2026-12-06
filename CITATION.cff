@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work or its formal verification artifacts, please cite it as below."
+title: "Faithfulness, Not Algebra Type, Controls the Rapid-Maintenance Singularity"
+version: "1.0.0"
+date-released: "2026-12-06"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+url: "https://airr.science/papers/ARR-2026-6EVZ1F28PK8YDR6X/"
+repository-code: "https://github.com/lluiseriksson/faithfulness-rapid-maintenance-singularity-v2"
+license: "MIT"
+keywords:
+  - algebraic quantum field theory
+  - type III factors
+  - graded CAR algebras
+  - quantum Markov semigroups
+  - Araki relative entropy
+  - Lean 4 formalization

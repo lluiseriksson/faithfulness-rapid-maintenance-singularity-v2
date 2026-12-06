@@ -1,0 +1,863 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\CAR}{\mathrm{CAR}}
+\newcommand{\Sol}{\mathrm{Sol}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\hotimes}{\mathbin{\widehat{\otimes}}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\balpha}{\boldsymbol{\alpha}}
+
+\title{\textbf{Faithfulness, Not Algebra Type, Controls the Rapid-Maintenance Singularity}\\[4pt]
+\large Graded-CAR Dirac Realizations, Exact Covariant Scattering, Faithful-Family Saturation, and Formal Verification}
+
+\author{Lluis Eriksson\\[2pt]
+\small Independent Researcher, \"Ostersund, Sweden\\[-1pt]
+\small \texttt{editor@airr.science}}
+
+\date{6 December 2026 \quad (Version 2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine when rapid exact maintenance of a rank-deficient quantum target produces logarithmically divergent free-energy restoration power in algebraic quantum field theory (AQFT). First, on every $\sigma$-finite properly infinite factor we construct an explicit bounded commutant-fixing quantum Markov semigroup (QMS), a nonfaithful normal target, and a faithful invariant reference state for which Araki relative entropy reduces exactly via bidirectional completely positive data processing to a binary divergence, giving $k_B T t^{-1}[D(\varphi_0\|\eta_r)-D(\varphi_t\|\eta_r)] = k_B T \kappa_+ \log(1/t) + O(1)$ with no trace or split regulator. Second, we derive this QMS on the local gauge-invariant observable algebra $\cA(\cO)$ from localized thermal fermionic probe collisions and then from a single autonomous finite-bandwidth relativistic Dirac KMS reservoir with fixed smooth coupling. On the full graded field algebra $\cF(\cO) \simeq N_a \hotimes R_a^{\gr}$, we prove that the true spectator is the graded commutant $R_a^{\gr}$ (not the ungraded commutant $R_a$), derive the parity-twisted GKLS Davies generator $\cL_D^{\gr}$ (which restricts to the untwisted generator on $\cA(\cO)$), and establish the exact Klein-unitary complete-isometry identity $\|\Phi \hotimes \id_{R_a^{\gr}}\|_{\cb} = \|\Phi\|_{\cb}$. Third, using the full signed one-particle Dirac Hamiltonian $D_R$ and exact conjugate-paired Volterra memory equations, we prove a nonasymptotic finite-coupling Davies bound with explicit constant $9\lambda^2 M_1(1 + M_0 T)^2$ on finite van Hove windows, discharge the all-time $O(|\lambda|)$ approximation for a displayed compact massless Dirac form factor $g_R$ (with $J_{g_R}(\omega) = c_R \omega^{10}|\hat{b}_R(\omega)|^2$ and $J_{g_R}(\Omega) > 0$), isolate the sharper $O(\lambda^2)$ refinement under reduced-resonance hypotheses, and prove an unbounded-bath interaction-picture Zeno obstruction ($O(t^2)$ leakage at fixed $\lambda$). Fourth, we construct a background-covariant two-Dirac-field completion on globally hyperbolic spin spacetimes via past-to-future relative Cauchy scattering $s_{\lambda,\kappa} = (r^-_{\lambda,\kappa})^{-1} r^+_{\lambda,\kappa}$ with exact causal factorization, prove an exact infinite-rank locality obstruction, and quantify complementary-mode deviations by stationary Feshbach reduction. Finally, we prove the finite-dimensional soft-support cutoff law $k_B T a \log(1/\varepsilon) + O(1)$, the sharp faithful-state no-go, faithful vanishing-floor saturation $k_B T \kappa_+ \min\{\alpha,1\}\log(1/t) + O(1)$, uniform regulator criteria, and the split-corner interface. Core algebraic, graded-CAR, signed-Dirac, causal-factorization, Zeno, and polynomial-envelope certificates are machine-checked in standalone zero-Mathlib Lean~4.36.0 (36 audited declarations, zero \texttt{sorry}, zero custom axioms) and an AST-audited zero-float SymPy test suite archived at \url{https://github.com/lluiseriksson/faithfulness-rapid-maintenance-singularity-v2} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\noindent\textbf{Keywords.} algebraic quantum field theory; type~III factors; graded CAR algebras; quantum Markov semigroups; Araki relative entropy; support leakage; Davies weak-coupling limit; locally covariant Dirac fields; Lean~4 formalization.
+
+\medskip
+\noindent\textbf{Canonical Record and Code.} Version~2 of AIRR record \texttt{ARR-2026-6EVZ1F28PK8YDR6X} (\url{https://airr.science/papers/ARR-2026-6EVZ1F28PK8YDR6X/}). Companion Lean~4.36.0 proofs, AST-audited zero-float SymPy tests, and diagnostic figure scripts are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/faithfulness-rapid-maintenance-singularity-v2} (tag \texttt{v1.0.0}).
+
+% ============================================================================
+\section{The problem, result map, and summary of v2 revisions}
+% ============================================================================
+
+Let $\rho$ be a finite-dimensional target state, $P = \supp\rho$, $Q = 1 - P$, and let $T_t = e^{t\cL}$ be an uncontrolled positive trace-preserving semigroup. The outward support-leakage coefficient is
+\begin{equation}\label{eq:def-aL}
+a_{\cL}(\rho) = \Tr[Q \cL(\rho)].
+\end{equation}
+For $a_{\cL}(\rho) > 0$, the support-extending entropy perturbation gives \cite{grace2022perturbation,eriksson2026ssh}
+\begin{equation}\label{eq:fd-singularity}
+F(\rho) - F(T_t \rho) = k_B T\, a_{\cL}(\rho)\, t \log(1/t) + O(t), \qquad t \downarrow 0,
+\end{equation}
+where $F(\sigma) = \Tr(H\sigma) - k_B T S(\sigma)$. Under the fresh-target-cell ledger of \cite{eriksson2026ssh}, division by $t$ converts \eqref{eq:fd-singularity} into logarithmically divergent rapid exact-refresh power.
+
+The AQFT problem is not a routine replacement of matrices by operators. In a local type~III algebra there is no canonical trace or density matrix, and hence no unregularized local von Neumann entropy. A split inclusion supplies an intermediate type~$\mathrm{I}_\infty$ factor, but the intermediate factor, a finite corner inside it, a target support, and the induced dynamics are additional data. Moreover, standard local vacuum and thermal KMS restrictions are normally faithful under the Reeh--Schlieder and KMS hypotheses; their support is the identity, leaving no complement on which \eqref{eq:def-aL} can act.
+
+This paper separates four assertions that are routinely conflated:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Algebraic leakage:} population can leave the support of a nonfaithful normal state on any von Neumann algebra, including a type~III factor (Proposition~\ref{prop:intrinsic-leakage}).
+\item \emph{Entropic singularity:} converting leakage into $t\log(1/t)$ requires an entropy or relative-free-energy functional and domain control (Theorem~\ref{thm:typeIII-exact}).
+\item \emph{Microscopic and covariant realizability:} implementing the dissipator locally from relativistic fields requires distinguishing graded spectators, signed Dirac generators, finite-coupling Volterra memory, Zeno short-time scaling, and infinite-rank local bundle couplings (Theorems~\ref{thm:collision}, \ref{thm:autonomous-bath}, \ref{thm:volterra-bound}, \ref{thm:concrete-all-time}, \ref{thm:covariant-scattering}, \ref{thm:feshbach-bridge}, and Propositions~\ref{prop:zeno} and~\ref{prop:locality-obstruction}).
+\item \emph{State-space and regulator survival:} fixed faithful states obey an exact no-go (Proposition~\ref{prop:faithful-nogo}), while softened targets, faithful vanishing-floor families, and uniform split-corner sequences obey sharp logarithmic saturation and scaling laws (Theorems~\ref{thm:soft-boundary}, \ref{thm:faithful-saturation}, \ref{thm:joint-limit}, and~\ref{thm:split-survival}).
+\end{enumerate}
+
+\begin{remark}[Summary of v2 technical corrections and additions]\label{rem:v2-summary}
+Relative to Version~1, Version~2 corrects three concrete mathematical errors identified in audit and closes six secondary technical gaps:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Graded vs.\ ungraded commutant on $\cF(\cO)$ (Sections~\ref{sec:autonomous}--\ref{sec:volterra}):} Version~1 mistakenly identified the ordinary commutant $R_a = N_a' \cap \cF(\cO)$ as a spectator on $\cF(\cO)$ and used the untwisted generator $\cL_D$ on odd field elements, where it fails by $O(1)$ on $c \in R_a^{\gr}$. Version~2 replaces \eqref{eq:graded-factorization} by the exact graded tensor factorization $\cF(\cO) \simeq N_a \hotimes R_a^{\gr}$, derives the parity-twisted GKLS generator $\cL_D^{\gr}$ (Theorem~\ref{thm:autonomous-bath}), proves that $\cL_D^{\gr}$ fixes $R_a^{\gr}$ pointwise and agrees with $\cL_D$ on $\cA(\cO)$, and proves the exact Klein-unitary complete-isometry identity $\|\Phi \hotimes \id_{R_a^{\gr}}\|_{\cb} = \|\Phi\|_{\cb}$ (Lemma~\ref{lem:klein-cb}).
+\item \emph{Full signed Dirac Hamiltonian $D_R$ and Volterra complex conjugation (Section~\ref{sec:volterra}):} Version~1 specified the positive-energy Hamiltonian $h_R = |D_R|$ in the Volterra kernel $K(s)$, which doubles $2\,\mathrm{Re}\,\kappa$ on balanced compact data $g_R$ because $\Pi_- g_R \neq 0$, and omitted the complex conjugate in the thermal injection equation. Version~2 uses the full signed Dirac operator $D_R = E_p \Pi_+ - E_p \Pi_-$, restores the exact conjugate in \eqref{eq:volterra-z} (necessary whenever the Lamb shift $\Delta \neq 0$), invokes the strong Huygens principle plus three-fold radial integration by parts for $M_0, M_1 < \infty$ at $m_R = 0$, and sharpens the universal cb-norm constant from $16$ to $9$ in Theorems~\ref{thm:volterra-bound} and~\ref{thm:feshbach-bridge}.
+\item \emph{Past-to-future causal factorization order (Section~\ref{sec:covariant}):} Version~1 defined $s_{\lambda,\kappa} = (r^+_{\lambda,\kappa})^{-1} r^-_{\lambda,\kappa}$ (future-to-past) while stating the forward factorization order $s_{\lambda,\kappa_1} s_{\lambda,\kappa_2}$. Version~2 adopts the standard Fewster--Verch past-to-future map $s_{\lambda,\kappa} = (r^-_{\lambda,\kappa})^{-1} r^+_{\lambda,\kappa}$, proves $s_{\lambda,\kappa_1+\kappa_2} = s_{\lambda,\kappa_1} s_{\lambda,\kappa_2}$ for $K_1$ later than $K_2$ (with explicit $O(\lambda^2)$ cross-term check), and records the exact reverse order for $s_{\lambda,\kappa}^{-1}$.
+\item \emph{Unbounded-bath Zeno obstruction, Remark~\ref{rem:collision-protocol}, Theorem~\ref{thm:feshbach-bridge}, Corollary~\ref{cor:faithful-conditional}, and formal verification:} Proposition~\ref{prop:zeno} is now proved in the general $C^*$/von Neumann interaction picture for arbitrary unbounded $H_R$ and bounded $V$; Remark~\ref{rem:collision-protocol} notes causal light-cone spreading of free Dirac modes; Theorem~\ref{thm:feshbach-bridge} tracks the $e^{\pm i\Omega s}$ phase explicitly; Corollary~\ref{cor:faithful-conditional} states Murray--von Neumann equivalence $P \sim Q$; and Section~\ref{sec:verification} documents the standalone Lean~4.36.0 and AST-audited zero-float SymPy verification suites.
+\end{enumerate}
+\end{remark}
+
+% ============================================================================
+\section{Support leakage is an algebraic notion}
+% ============================================================================
+
+We first remove traces and density matrices from the definition of outward support leakage.
+
+\begin{proposition}[Intrinsic support-leakage derivative]\label{prop:intrinsic-leakage}
+Let $\cM$ be a von Neumann algebra, $(\Phi_t)_{t\ge 0}$ a normal unital positive semigroup on $\cM$, and $\varphi$ a normal state. Write $p = s(\varphi)$ for its support projection and $q = 1 - p$. If the right derivative exists, define
+\begin{equation}\label{eq:intrinsic-leakage}
+a_{\Phi}(\varphi) = \lim_{t\downarrow 0} \frac{(\Phi_{t,*}\varphi)(q)}{t},
+\end{equation}
+where $\Phi_{t,*}\varphi = \varphi \circ \Phi_t$. Then $a_{\Phi}(\varphi) \ge 0$. If $\varphi$ is faithful, then $p = 1$ and $a_{\Phi}(\varphi) = 0$ identically.
+\end{proposition}
+
+\begin{proof}
+Normal positivity gives $(\Phi_{t,*}\varphi)(q) \ge 0$ for all $t \ge 0$, while the definition of the support projection gives $\varphi(q) = 0$. A right derivative at a minimum is nonnegative. If $\varphi$ is faithful, then $p = 1$ and $q = 0$, so $(\Phi_{t,*}\varphi)(q) = 0$ for all $t \ge 0$.
+\end{proof}
+
+\begin{remark}[Type~III is not the deciding property]
+A type~III factor possesses abundant proper projections and nonfaithful normal states, so Proposition~\ref{prop:intrinsic-leakage} permits $a_\Phi(\varphi) > 0$ on a type~III factor. Conversely, any faithful density matrix on a finite-dimensional type~$\mathrm{I}_d$ algebra has $p = 1$ and $a_\Phi(\varphi) = 0$. The operative dichotomy is target faithfulness versus a proper support boundary, not type~I versus type~III.
+\end{remark}
+
+\begin{remark}[What Proposition~\ref{prop:intrinsic-leakage} does not prove]
+Equation~\eqref{eq:intrinsic-leakage} is representation independent, but it is solely a mass-flux derivative. It does not define a local von Neumann entropy on a type~III factor and does not automatically yield a $t\log(1/t)$ term for Araki relative entropy, which requires support and modular-domain hypotheses for the chosen pair of normal states \cite{araki1976relative,reible2025monotonicity}.
+\end{remark}
+
+In finite dimension, if the predual generator exists in norm, \eqref{eq:intrinsic-leakage} reduces to \eqref{eq:def-aL}. If $\cL$ is in GKLS form \cite{gorini1976completely,lindblad1976generators},
+\begin{equation}\label{eq:gkls-fd}
+\cL(\rho) = -i[K,\rho] + \sum_j \gamma_j \Big(L_j \rho L_j^\dagger - \tfrac{1}{2}\{L_j^\dagger L_j, \rho\}\Big),
+\end{equation}
+then the Hamiltonian and anticommutator terms have vanishing $Q$-trace, leaving the positive no-cancellation sum \cite{eriksson2026ssh,eriksson2026additive}
+\begin{equation}\label{eq:positive-sum}
+a_{\cL}(\rho) = \sum_j \gamma_j \|Q L_j \sqrt{\rho}\|_2^2.
+\end{equation}
+
+% ============================================================================
+\section{An exact regulator-free theorem on a type~III local algebra}
+% ============================================================================
+
+We now establish the modular relative-entropy singularity exactly on any $\sigma$-finite properly infinite factor, with no trace, density matrix, split factor, finite corner, or limiting procedure.
+
+\begin{theorem}[Exact type~III relative-entropy maintenance singularity]\label{thm:typeIII-exact}
+Let $\cM$ be a $\sigma$-finite properly infinite von Neumann factor. Fix rates $\kappa_+,\kappa_- > 0$, put $\Lambda = \kappa_+ + \kappa_-$, and define
+\begin{equation}\label{eq:binary-weights}
+r = \frac{\kappa_-}{\Lambda}, \qquad 1 - r = \frac{\kappa_+}{\Lambda}.
+\end{equation}
+Then there exist orthogonal normal states $\varphi_0, \varphi_1$, a faithful normal state $\eta_r = r\varphi_0 + (1-r)\varphi_1$, and a bounded normal quantum Markov semigroup $(\Phi_t)_{t\ge 0}$ on $\cM$ such that:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+\item $\eta_r \circ \Phi_t = \eta_r$ for every $t \ge 0$;
+\item starting from $\varphi_0$, the predual orbit is exactly
+\begin{equation}\label{eq:exact-orbit}
+\varphi_t = \Phi_{t,*}\varphi_0 = (1 - p_t)\varphi_0 + p_t \varphi_1, \qquad p_t = (1-r)(1 - e^{-\Lambda t});
+\end{equation}
+\item the intrinsic leakage coefficient is $a_{\Phi}(\varphi_0) = \kappa_+$;
+\item for Araki relative entropy \cite{araki1976relative},
+\begin{equation}\label{eq:binary-araki}
+D(\varphi_t \| \eta_r) = (1 - p_t)\log\frac{1 - p_t}{r} + p_t\log\frac{p_t}{1 - r};
+\end{equation}
+\item the relative-free-energy restoration ledger obeys
+\begin{equation}\label{eq:binary-ledger}
+\begin{split}
+\Pi_{\mathrm{rel}}(t)
+  &:= \frac{k_B T}{t}\big[D(\varphi_0 \| \eta_r) - D(\varphi_t \| \eta_r)\big] \\
+  &= \frac{k_B T}{t}\!\left[h_2(p_t) + p_t \log\frac{1-r}{r}\right]
+   = k_B T \kappa_+ \log(1/t) + O(1),
+\end{split}
+\end{equation}
+where $h_2(p) = -p\log p - (1-p)\log(1-p)$;
+\item the instantaneous entropy-production rate is exact:
+\begin{equation}\label{eq:instant-ep}
+-\frac{d}{dt} D(\varphi_t \| \eta_r) = p_t' \log\frac{(1-p_t)(1-r)}{p_t r} = \kappa_+ \log(1/t) + O(1).
+\end{equation}
+\end{enumerate}
+If $\cM = \cA(\cO)$ is a properly infinite local algebra in a Haag--Kastler net, the semigroup is implemented by coefficients in $\cA(\cO)$, and its extension by the same bounded generator to the ambient algebra fixes $\cA(\cO)'$---and hence every spacelike separated local algebra---pointwise.
+\end{theorem}
+
+\begin{proof}
+Proper infiniteness yields Cuntz isometries $s_0, s_1 \in \cM$ satisfying $s_i^* s_j = \delta_{ij} 1$ and $s_0 s_0^* + s_1 s_1^* = 1$. Set $P = s_0 s_0^*$, $Q = s_1 s_1^*$, and $V = s_1 s_0^*$; then $P + Q = 1$, $P^2 = P$, $Q^2 = Q$, $PQ = QP = 0$, $V^* V = P$, $V V^* = Q$, and $V^2 = 0$ (machine-checked in Lean~4.36.0; Section~\ref{sec:verification}). Sigma-finiteness supplies a faithful normal state $\phi$ on the corner $P\cM P$. Define
+\begin{equation}\label{eq:corner-states}
+\varphi_0(x) = \phi(P x P), \qquad \varphi_1(x) = \phi(V^* x V),
+\end{equation}
+whose support projections are $P$ and $Q$, respectively.
+
+Consider the bounded Heisenberg Lindblad generator
+\begin{equation}\label{eq:typeIII-gen}
+\cL(x) = \kappa_+\Big(V^* x V - \tfrac{1}{2}\{P, x\}\Big) + \kappa_-\Big(V x V^* - \tfrac{1}{2}\{Q, x\}\Big),
+\end{equation}
+with noise operators $\sqrt{\kappa_+} V$ and $\sqrt{\kappa_-} V^*$, generating a norm-continuous normal UCP semigroup $(\Phi_t)_{t\ge 0}$. Direct evaluation using $V^2 = 0$, $V^* V = P$, and $V V^* = Q$ yields
+\begin{equation}\label{eq:predual-rate}
+\cL_* \varphi_0 = \kappa_+(\varphi_1 - \varphi_0), \qquad \cL_* \varphi_1 = \kappa_-(\varphi_0 - \varphi_1).
+\end{equation}
+Hence the affine segment joining $\varphi_0$ and $\varphi_1$ is invariant, integrating \eqref{eq:predual-rate} yields \eqref{eq:exact-orbit}, \eqref{eq:binary-weights} yields $\cL_* \eta_r = 0$, and $\varphi_t(Q) = p_t = \kappa_+ t + O(t^2)$ gives $a_\Phi(\varphi_0) = \kappa_+$. Moreover, $\eta_r$ is faithful: if $x \ge 0$ satisfies $\eta_r(x) = 0$, then $\phi(PxP) = 0$ and $\phi(V^* x V) = 0$, so faithfulness of $\phi$ on $P\cM P$ gives $PxP = 0$ and $QxQ = V(V^* x V)V^* = 0$; positivity of $x$ then forces $PxQ = QxP = 0$ and $x = 0$.
+
+For the modular identity \eqref{eq:binary-araki}, let $\theta_p = (1-p, p)$ and $\theta_r = (r, 1-r)$ be classical states on $\CC^2$, and define normal UCP maps
+\[
+E : \cM \to \CC^2, \quad E(x) = (\varphi_0(x), \varphi_1(x)), \qquad \iota : \CC^2 \to \cM, \quad \iota(a,b) = a P + b Q.
+\]
+For $\omega_p = (1-p)\varphi_0 + p\varphi_1$, one checks $\theta_p \circ E = \omega_p$, $\omega_p \circ \iota = \theta_p$, $\theta_r \circ E = \eta_r$, and $\eta_r \circ \iota = \theta_r$. Data processing for Araki relative entropy \cite{araki1976relative,hiai2018quantum} applied once to $E$ and once to $\iota$ yields $D(\omega_p \| \eta_r) \le D(\theta_p \| \theta_r)$ and $D(\theta_p \| \theta_r) \le D(\omega_p \| \eta_r)$, proving \eqref{eq:binary-araki}. Since $D(\varphi_0 \| \eta_r) = -\log r$, elementary algebra gives \eqref{eq:binary-ledger}, and differentiating \eqref{eq:binary-araki} gives \eqref{eq:instant-ep}. Finally, if $V \in \cA(\cO)$, every $x \in \cA(\cO)'$ commutes with $V, V^*, P, Q$, so \eqref{eq:typeIII-gen} yields $\cL(x) = 0$; the operation is therefore local in the commutant-fixing sense of \cite{kitajima2018local}.
+\end{proof}
+
+\begin{corollary}[Sharp faithfulness dichotomy]\label{cor:dichotomy}
+On every $\sigma$-finite properly infinite factor, every leakage value $a > 0$ and reference bias $r \in (0,1)$ are realized by Theorem~\ref{thm:typeIII-exact} with $\kappa_+ = a$ and $\kappa_- = a r/(1-r)$. Conversely, Proposition~\ref{prop:intrinsic-leakage} forces $a_\Phi(\varphi) = 0$ for every faithful normal target and every positive semigroup.
+\end{corollary}
+
+\begin{proposition}[Sharp faithful-state no-go]\label{prop:faithful-nogo}
+Let $\varphi$ be a fixed faithful normal state on a von Neumann algebra and let $(\Phi_t)_{t\ge 0}$ be any normal unital positive semigroup. Then the outward support-leakage coefficient $a_\Phi(\varphi)$ is identically zero. In finite dimension with bounded generator $\cL$, the free-energy derivative at $t = 0$ is finite. Consequently, no fixed faithful vacuum or KMS restriction can exhibit the rank-boundary $t\log(1/t)$ mechanism.
+\end{proposition}
+
+\begin{proof}
+Faithfulness means $s(\varphi) = 1$, so $q = 0$ in \eqref{eq:intrinsic-leakage}. In finite dimension, $\log\rho$ is bounded for every faithful density matrix $\rho$, so $\left.\frac{d}{dt} S(e^{t\cL}\rho)\right|_{t=0} = -\Tr[\cL(\rho)\log\rho]$ is finite. A type~III modular entropy derivative may fail to exist for separate unbounded-operator domain reasons, but such a failure is distinct from outward support leakage.
+\end{proof}
+
+\begin{remark}[Scope of the invariant reference and existence]
+In Theorem~\ref{thm:typeIII-exact}, invariance of $\eta_r$ makes monotonicity of $D(\cdot \| \eta_r)$ automatic (cf.\ \cite{spohn1978entropy}). Equation~\eqref{eq:binary-ledger} prices restoration by the relative free-energy resource $k_B T D(\cdot \| \eta_r)$; equating this resource difference to minimum laboratory work additionally requires a specified reversible protocol. Theorem~\ref{thm:typeIII-exact} is an existence theorem proving that type~III presents no modular or causal obstruction once a proper support boundary and compatible local operation are specified.
+\end{remark}
+
+% ============================================================================
+\section{Microscopic derivation from a relativistic fermionic probe stream}
+% ============================================================================
+
+We next realize the two jumps of Theorem~\ref{thm:typeIII-exact} using a compactly localized free charged Dirac field coupled by unitary collisions to thermal fermionic probes \cite{dappiaggi2020aharonov,attal2006repeated,andreys2020repeated,fewster2020quantum}.
+
+Let $\cO$ be a diamond in a four-dimensional globally hyperbolic spin spacetime, and consider the free charged Dirac field in a pure gauge-invariant quasi-free Hadamard representation. Write $\cF(\cO)$ for the local field algebra (graded by fermion parity $\theta$) and $\cA(\cO) = \cF(\cO)_0$ for its even, gauge-invariant observable subalgebra. Choose a nonzero spinor test-function class $[f]$ compactly supported in $\cO$ and normalized in the positive CAR inner product. The smeared field
+\begin{equation}\label{eq:smeared-a}
+a = \psi(f) \in \cF(\cO)
+\end{equation}
+is bounded, odd ($\theta(a) = -a$), and obeys the canonical anticommutation relations
+\begin{equation}\label{eq:car-a}
+a^2 = 0, \qquad a a^* + a^* a = 1.
+\end{equation}
+Hence $P = a a^*$ and $Q = a^* a$ are complementary projections in $\cA(\cO)$, intertwined by $a^*$.
+
+Each fresh probe is a single CAR mode $b$ with Hamiltonian $H_B = \Omega b^* b$ ($\Omega > 0$) and even Gibbs state
+\begin{equation}\label{eq:probe-gibbs}
+\tau_\beta(b^* b) = \bar{n} = \frac{1}{1 + e^{\beta\Omega}}, \qquad \tau_\beta(b) = 0.
+\end{equation}
+Inside the graded tensor product $\cF(\cO) \hotimes \CAR(\CC)$ (writing $a \equiv a \hotimes 1$ and $b \equiv 1 \hotimes b$, which anticommute: $\{a, b\} = \{a, b^*\} = 0$), introduce the gauge-neutral, parity-even, self-adjoint exchange Hamiltonian
+\begin{equation}\label{eq:collision-h}
+h = a^* b + b^* a = a^* \hotimes b - a \hotimes b^* = h^*.
+\end{equation}
+For a collision of duration $\delta > 0$, set $U_\delta = e^{-i g \sqrt{\delta}\, h}$ and define the reduced Heisenberg channel on $\cA(\cO)$ by
+\begin{equation}\label{eq:collision-channel}
+T_\delta(x) = (\id \hotimes \tau_\beta)\big[U_\delta^*(x \hotimes 1) U_\delta\big].
+\end{equation}
+
+\begin{theorem}[Dirac--CAR collision-limit realization]\label{thm:collision}
+The maps $T_\delta$ are normal, unital, completely positive, and gauge preserving on $\cA(\cO)$. In completely bounded norm on $\cA(\cO)$,
+\begin{equation}\label{eq:collision-expansion}
+T_\delta = \id + \delta \cL_{\beta,g} + O(\delta^2), \qquad \delta \downarrow 0,
+\end{equation}
+where
+\begin{equation}\label{eq:collision-gen}
+\cL_{\beta,g}(x) = \kappa_+\Big(a x a^* - \tfrac{1}{2}\{P, x\}\Big) + \kappa_-\Big(a^* x a - \tfrac{1}{2}\{Q, x\}\Big),
+\qquad \kappa_+ = g^2 \bar{n}, \quad \kappa_- = g^2(1-\bar{n}).
+\end{equation}
+For every finite $T > 0$,
+\begin{equation}\label{eq:collision-trotter}
+\sup_{0 \le t \le T} \big\|T_{t/n}^n - e^{t \cL_{\beta,g}}\big\|_{\cb} = O_T(n^{-1}),
+\end{equation}
+with thermal detailed balance $\kappa_+ / \kappa_- = e^{-\beta\Omega}$. Every $T_\delta$ and the limiting QMS fix pointwise every even observable localized spacelike to $\cO$.
+\end{theorem}
+
+\begin{proof}
+Because $\tau_\beta$ is an even state on the probe CAR algebra, $\id \hotimes \tau_\beta$ is a normal UCP map (implemented by the usual partial expectation in a Klein Hilbert-space representation). Gauge neutrality of $h$ and gauge invariance of $\tau_\beta$ preserve $\cA(\cO)$. Put $\theta_\delta = g\sqrt{\delta}$ and $X = x \hotimes 1$ for $x \in \cA(\cO)$. Expanding $U_\delta^* X U_\delta = X + i\theta_\delta[h, X] - \frac{1}{2}\theta_\delta^2[h,[h,X]] + O(\theta_\delta^3)$, every odd power of $h$ carries odd probe parity and vanishes under $\tau_\beta$, leaving an $O(\theta_\delta^4) = O(\delta^2)$ remainder uniformly in cb norm on the unit ball of $\cA(\cO)$. Since $x \in \cA(\cO)$ is even, it commutes with $b$ and $b^*$; using $b^2 = 0$, $bb^* + b^*b = 1$, and $\tau_\beta(b^*b) = \bar{n}$, one computes
+\[
+(\id \hotimes \tau_\beta)(h X h) = (1-\bar{n}) a^* x a + \bar{n} a x a^*, \qquad
+(\id \hotimes \tau_\beta)(h^2) = (1-\bar{n}) Q + \bar{n} P.
+\]
+Using $-\frac{1}{2}[h,[h,X]] = hXh - \frac{1}{2}\{h^2, X\}$ yields \eqref{eq:collision-expansion}--\eqref{eq:collision-gen}. Contractivity of $T_\delta$, boundedness of $\cL_{\beta,g}$, and telescoping comparison with $(\id + (t/n)\cL_{\beta,g})^n$ give \eqref{eq:collision-trotter}. If $B$ is an even observable spacelike separated from $\cO$, graded locality gives $[B, a] = [B, a^*] = 0$, hence $[B, h] = 0$, so $U_\delta$, $T_\delta$, and $e^{t\cL_{\beta,g}}$ fix $B$ pointwise.
+\end{proof}
+
+\begin{corollary}[Microscopic relative-entropy maintenance law]\label{cor:collision-maintenance}
+Let $\phi$ be a faithful normal state on $P\cA(\cO)P$, and define $\varphi_0(x) = \phi(PxP)$, $\varphi_1(x) = \phi(axa^*)$, and $\eta_\beta = (1-\bar{n})\varphi_0 + \bar{n}\varphi_1$. Then $\eta_\beta$ is faithful and invariant under $e^{t\cL_{\beta,g}}$, the orbit from $\varphi_0$ is $\varphi_t = (1-p_t)\varphi_0 + p_t \varphi_1$ with $p_t = \bar{n}(1 - e^{-g^2 t})$, the Araki relative entropy is \eqref{eq:binary-araki} with $r = 1-\bar{n}$, and
+\begin{equation}\label{eq:collision-power}
+\frac{k_B T}{t}\big[D(\varphi_0 \| \eta_\beta) - D(\varphi_t \| \eta_\beta)\big] = k_B T g^2 \bar{n} \log(1/t) + O(1).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The charged partial isometry $a^*$ implements mutually inverse $^*$-isomorphisms between $P\cA(\cO)P$ and $Q\cA(\cO)Q$, so Theorem~\ref{thm:typeIII-exact} applies verbatim with $\Lambda = g^2$, $r = 1-\bar{n}$, and $a_\Phi(\varphi_0) = g^2 \bar{n}$.
+\end{proof}
+
+\begin{remark}[Relativistic collision geometry and free spreading]\label{rem:collision-protocol}
+Each single-step coupling \eqref{eq:collision-h} is localized in $\cO$. To assemble a causally ordered multi-step protocol across diamonds $\cO_j$ in a timelike laboratory worldtube, one must account for relativistic propagation: free Dirac evolution $\alpha^0_{t_j}(a)$ spreads an initially compactly supported mode at light speed, so $\alpha^0_{t_j}(a)$ does not stay inside congruent translated diamonds of fixed spatial radius. A strictly local repeated-collision protocol therefore either widens $\cO_j$ causally to contain the forward propagation region $J^+(\cO) \cap \Sigma_{t_j}$ (in the spirit of Fewster--Verch \cite{fewster2020quantum}), or holds the selected mode stationary via an engineered local Hamiltonian $H_S = \Omega Q$ as in Section~\ref{sec:autonomous}. Moreover, the continuous limit \eqref{eq:collision-trotter} still idealizes fresh probe resets and a coupling scaling as $\delta^{-1/2}$; both idealizations are eliminated in Section~\ref{sec:autonomous}.
+\end{remark}
+
+% ============================================================================
+\section{Autonomous derivation from one relativistic Dirac reservoir}\label{sec:autonomous}
+% ============================================================================
+
+We now replace the reset probe stream by a single continuous relativistic Dirac reservoir with fixed smooth coupling in the Davies weak-coupling limit \cite{davies1974markovian,davies1976markovian2,araki1970quasifree}. Crucially, we treat the $\ZZ_2$-grading of the full field algebra $\cF(\cO)$ explicitly, resolving Material Error~1 of Version~1.
+
+Work in a stationary Minkowski laboratory with the local mode $a = \psi(f) \in \cF(\cO)$ from \eqref{eq:smeared-a}--\eqref{eq:car-a}, and put $N_a = \{a, a^*\}'' \simeq M_2(\CC)$ with parity operator $Z_a = P - Q = a a^* - a^* a \in N_a$. Define the \emph{graded commutant} of $N_a$ inside $\cF(\cO)$ by
+\begin{equation}\label{eq:graded-commutant}
+\begin{split}
+R_a^{\gr} := \big\{y = y_0 + y_1 \in \cF(\cO) :\;
+  &y_0 \in \cF(\cO)_0,\; y_1 \in \cF(\cO)_1, \\
+  &[y_0, a] = [y_0, a^*] = 0,\; \{y_1, a\} = \{y_1, a^*\} = 0\big\},
+\end{split}
+\end{equation}
+where $\cF(\cO)_0 = \cA(\cO)$ and $\cF(\cO)_1$ are the even and odd eigenspaces of the fermion parity automorphism $\theta$.
+
+\begin{lemma}[Graded tensor factorization and Klein cb-isometry]\label{lem:klein-cb}
+The multiplication map $u \hotimes y \mapsto uy$ induces a $\ZZ_2$-graded von Neumann $^*$-isomorphism
+\begin{equation}\label{eq:graded-factorization}
+\cF(\cO) \simeq N_a \hotimes R_a^{\gr},
+\end{equation}
+whereas the ungraded commutant $R_a = N_a' \cap \cF(\cO)$ satisfies $(R_a)_0 = (R_a^{\gr})_0$ and $(R_a)_1 = Z_a (R_a^{\gr})_1$. Furthermore, for every parity-preserving bounded linear map $\Phi : N_a \to N_a$ (meaning $\Phi \circ \theta_{N_a} = \theta_{N_a} \circ \Phi$), the graded tensor extension $\Phi \hotimes \id_{R_a^{\gr}}$ on $\cF(\cO)$ satisfies the exact complete-isometry identity
+\begin{equation}\label{eq:klein-cb-identity}
+\big\|\Phi \hotimes \id_{R_a^{\gr}}\big\|_{\cb} = \|\Phi\|_{\cb}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any even $x \in \cF(\cO)_0$, direct algebra using $P = aa^*$, $Q = a^*a$, $a^2 = 0$ verifies that
+\begin{align*}
+y_{00} &= PxP + a^*xa, & y_{11} &= QxQ + axa^* \in (R_a^{\gr})_0, \\
+y_{01} &= a^*xQ - Pxa^*, & y_{10} &= axP - Qxa \in (R_a^{\gr})_1,
+\end{align*}
+and $x = P y_{00} + Q y_{11} + a y_{01} + a^* y_{10}$. For any odd $x \in \cF(\cO)_1$, similarly
+\begin{align*}
+\tilde{y}_{00} &= PxP - a^*xa, & \tilde{y}_{11} &= QxQ - axa^* \in (R_a^{\gr})_1, \\
+\tilde{y}_{01} &= a^*xQ + Pxa^*, & \tilde{y}_{10} &= axP + Qxa \in (R_a^{\gr})_0,
+\end{align*}
+and $x = P \tilde{y}_{00} + Q \tilde{y}_{11} + a \tilde{y}_{01} + a^* \tilde{y}_{10}$. Uniqueness follows from projecting onto the four $P, Q$ corners and multiplying by $a, a^*$, establishing \eqref{eq:graded-factorization}. Because $Z_a$ is even and anticommutes with $a, a^*$, multiplying an odd element of $R_a^{\gr}$ by $Z_a$ converts anticommutation with $a, a^*$ into commutation, giving $(R_a)_1 = Z_a (R_a^{\gr})_1$.
+
+To prove \eqref{eq:klein-cb-identity}, choose a faithful covariant representation of $(R_a^{\gr}, \theta)$ on a Hilbert space $\cK$ with grading unitary $\Gamma_{\cK}$ ($\Gamma_{\cK}^* = \Gamma_{\cK} = \Gamma_{\cK}^{-1}$, $\Gamma_{\cK} y \Gamma_{\cK} = \theta(y)$). Represent $\cF(\cO) = N_a \hotimes R_a^{\gr}$ faithfully on $\CC^2 \otimes \cK$ via $\pi(u \hotimes (y_0 + y_1)) = (u \otimes 1)(1 \otimes y_0 + Z_a \otimes y_1)$, and define the self-adjoint Klein unitary
+\begin{equation}\label{eq:klein-unitary}
+U_K := P \otimes 1 + Q \otimes \Gamma_{\cK} \in \cB(\CC^2 \otimes \cK), \qquad U_K^2 = 1.
+\end{equation}
+Direct computation gives $U_K(1 \otimes y_0 + Z_a \otimes y_1)U_K = 1 \otimes (y_0 + y_1)$ for all $y \in R_a^{\gr}$, while $U_K(u \otimes 1)U_K = u \otimes \Gamma_{\cK}^{|u|}$ for homogeneous $u \in N_a$ of parity $|u| \in \{0,1\}$. Because $\Phi$ is parity-preserving ($|\Phi(u)| = |u|$), for every homogeneous $u \in N_a$ and $y \in R_a^{\gr}$,
+\begin{align*}
+U_K\,\pi\big((\Phi \hotimes \id)(u \hotimes y)\big)\,U_K
+  &= \big(\Phi(u) \otimes \Gamma_{\cK}^{|u|}\big)(1 \otimes y) \\
+  &= (\Phi \otimes \id_{\cB(\cK)})\big(u \otimes \Gamma_{\cK}^{|u|} y\big)
+   = (\Phi \otimes \id_{\cB(\cK)})\big(U_K\,\pi(u \hotimes y)\,U_K\big).
+\end{align*}
+Hence $\Ad_{U_K} \circ (\Phi \hotimes \id_{R_a^{\gr}}) \circ \Ad_{U_K}^* = (\Phi \otimes \id_{\cB(\cK)})|_{\Ad_{U_K}(\pi(\cF(\cO)))}$. Since $\Ad_{U_K}$ is a spatial $^*$-isomorphism and $N_a \otimes 1 \subset \Ad_{U_K}(\pi(\cF(\cO)))$ on even elements (and $u \otimes \Gamma_{\cK}$ on odd elements, with $\Gamma_{\cK}$ unitary), $\|\Phi \hotimes \id_{R_a^{\gr}}\|_{\cb} \le \|\Phi \otimes \id_{\cB(\cK)}\|_{\cb} = \|\Phi\|_{\cb}$, while restricting to $N_a \hotimes 1$ gives the reverse inequality.
+\end{proof}
+
+Give the selected system mode the engineered stationary local Hamiltonian
+\begin{equation}\label{eq:system-H}
+H_S = \Omega Q, \qquad \alpha_t^S(a) = e^{-i\Omega t} a, \qquad \Omega > 0.
+\end{equation}
+Let $\cF_R$ be a second free charged Dirac field of mass $m_R \ge 0$ on Minkowski space, with one-particle Cauchy Hilbert space $\cH_R = L^2(\RR^3; \CC^4)$ and full \emph{signed} one-particle Dirac Hamiltonian
+\begin{equation}\label{eq:signed-dirac}
+D_R = \balpha \cdot (-i\nabla) + m_R \beta_D = \int_{\RR^3}^\oplus \big(E_p \Pi_+(p) - E_p \Pi_-(p)\big)\,d^3p,
+\qquad E_p = \sqrt{|p|^2 + m_R^2},
+\end{equation}
+where $\Pi_\pm(p) = \frac{1}{2}\big(I_4 \pm (\balpha\cdot p + m_R \beta_D)/E_p\big)$ are the positive- and negative-energy spectral projections. Using the standard CAR convention where $f \mapsto \chi(f)$ is antilinear, $f \mapsto \chi^*(f) = \chi(f)^*$ is linear, $\{\chi(f_1), \chi^*(f_2)\} = \langle f_1, f_2\rangle_{\cH_R} 1$ (inner product linear in the second slot), free time evolution is $\beta_t(\chi(f)) = \chi(e^{i t D_R} f)$, and the gauge-invariant quasi-free $\beta$-KMS state $\omega_\beta$ is characterized by
+\begin{equation}\label{eq:kms-twopoint}
+\omega_\beta(\chi^*(f_2)\chi(f_1)) = \big\langle f_1, (1 + e^{\beta D_R})^{-1} f_2\big\rangle_{\cH_R}, \qquad
+\omega_\beta(\chi(f_1)\chi^*(f_2)) = \big\langle f_1, (1 + e^{-\beta D_R})^{-1} f_2\big\rangle_{\cH_R}.
+\end{equation}
+Choose smooth compactly supported spinor Cauchy data $g \in C_c^\infty(\RR^3; \CC^4)$ in a laboratory ball $B_R(0)$, put $B = \chi(g) \in \cF_R$, and define the bounded, parity-even, gauge-neutral interaction in $\cF(\cO) \hotimes \cF_R$:
+\begin{equation}\label{eq:bath-V}
+V = a^* B + B^* a = a^* \hotimes B - a \hotimes B^* = V^*.
+\end{equation}
+For each $\lambda \in \RR$, the derivation $\delta_\lambda = \delta_S + \delta_R + i\lambda[V, \cdot]$ generates one autonomous automorphism group $\alpha_t^\lambda$ (formally $H_\lambda = \Omega Q + H_R + \lambda V$ with $H_R = d\Gamma(D_R)$).
+
+\begin{remark}[Why $R_a^{\gr}$---and not $R_a$---is the spectator]\label{rem:graded-spectator}
+Let $c = \psi(f') \in \cF(\cO)$ be any normalized CAR mode orthogonal to $f$. Then $c \in (R_a^{\gr})_1$ is odd and anticommutes with BOTH $a, a^*$ and $B, B^*$; hence $c \hotimes 1$ \emph{commutes} with $V = a^* B + B^* a$ and with $H_S$, so $\alpha_t^\lambda(c \hotimes 1) = c \hotimes 1$ identically. By contrast, $r = Z_a c = (P-Q)c$ lies in the ungraded commutant $R_a = N_a' \cap \cF(\cO)$, yet $r$ is still odd and therefore \emph{anticommutes} with $B, B^*$ and hence with $V$: $\{r \hotimes 1, V\} = 0$. Consequently, the ungraded commutant $R_a$ is not fixed by $\alpha_t^\lambda$, and the untwisted generator $\cL_D$ of \eqref{eq:untwisted-LD} gives $\cL_D(c) = -2(\Gamma_+ P + \Gamma_- Q)c \neq 0$, failing by $\ge \max(1 - e^{-2\Gamma_+\tau}, 1 - e^{-2\Gamma_-\tau}) > 0$ on odd modes. Both facts are machine-checked in Lean~4.36.0 and SymPy (Section~\ref{sec:verification}).
+\end{remark}
+
+Define the thermal correlation functions
+\begin{equation}\label{eq:bath-corr}
+\begin{split}
+C_>(s) &= \omega_\beta(\beta_s(B) B^*) = \langle g, e^{-i D_R s}(1 + e^{-\beta D_R})^{-1} g\rangle, \\
+C_<(s) &= \omega_\beta(\beta_s(B^*) B) = \langle g, e^{i D_R s}(1 + e^{\beta D_R})^{-1} g\rangle,
+\end{split}
+\end{equation}
+which obey $C_>(s) + C_<(-s) = \langle g, e^{-i D_R s} g\rangle = \{\beta_s(B), B^*\}$. For smooth compactly supported $g$ in three spatial dimensions: if $m_R > 0$, stationary phase at $p = 0$ gives $C_>, C_< = O(|s|^{-3/2}) \in L^1(\RR)$; if $m_R = 0$, three-fold integration by parts in $\omega = |p| \ge 0$ (where the radial measure $\omega^2 d\omega$ kills the boundary values at $\omega = 0$ and its first derivative, while $n_\beta(\pm\omega)$ is smooth on $[0,\infty)$) gives $C_>, C_< = O(|s|^{-3}) \in L^1(\RR)$ with finite first moment. Equivalently, take $C_>, C_< \in L^1(\RR)$ as the explicit mixing hypothesis. Put
+\begin{equation}\label{eq:on-shell-rates}
+\Gamma_- = \int_{\RR} e^{i\Omega s} C_>(s)\,ds, \qquad
+\Gamma_+ = \int_{\RR} e^{-i\Omega s} C_<(s)\,ds.
+\end{equation}
+Because $\Omega > m_R \ge 0$ does not meet the negative-energy spectrum $(-\infty, -m_R]$ of $D_R$, $\delta(\Omega - D_R) = \delta(\Omega - E_p)\Pi_+(p)$, giving
+\begin{equation}\label{eq:fgr-rates}
+\Gamma_- = 2\pi J_g(\Omega)[1 - n_\beta(\Omega)], \qquad
+\Gamma_+ = 2\pi J_g(\Omega) n_\beta(\Omega), \qquad \frac{\Gamma_+}{\Gamma_-} = e^{-\beta\Omega},
+\end{equation}
+where $n_\beta(\omega) = (1 + e^{\beta\omega})^{-1}$ and
+\begin{equation}\label{eq:Jg}
+J_g(\omega) = \int_{\RR^3} \frac{d^3p}{(2\pi)^3} \langle \hat{g}(p), \Pi_+(p)\hat{g}(p)\rangle\,\delta(\omega - E_p) \ge 0.
+\end{equation}
+Assume the Fermi-golden-rule positivity condition $J_g(\Omega) > 0$. For van Hove time $\tau \ge 0$, define the reduced interaction-picture map on $\cF(\cO)$ by
+\begin{equation}\label{eq:reduced-map}
+\widetilde{\cR}_\lambda(\tau)(x) = \alpha_{-\tau/\lambda^2}^S \circ (\id \hotimes \omega_\beta) \circ \alpha_{\tau/\lambda^2}^\lambda (x \hotimes 1).
+\end{equation}
+
+\begin{theorem}[Autonomous relativistic-bath realization on $\cF(\cO)$ and $\cA(\cO)$]\label{thm:autonomous-bath}
+Under the mixing hypothesis $C_>, C_< \in L^1(\RR)$ and $J_g(\Omega) > 0$, there exists a real Lamb shift $\Delta$ such that, for every finite $T > 0$,
+\begin{equation}\label{eq:davies-limit}
+\lim_{\lambda \to 0} \sup_{0 \le \tau \le T} \big\|\widetilde{\cR}_\lambda(\tau) - e^{\tau \cL_D^{\gr}}\big\|_{\cb} = 0
+\end{equation}
+on the full field algebra $\cF(\cO) \simeq N_a \hotimes R_a^{\gr}$, where the parity-twisted GKLS generator is
+\begin{equation}\label{eq:graded-LD}
+\cL_D^{\gr}(x) = i[\Delta Q, x] + \Gamma_+\Big(a\,\theta(x)\,a^* - \tfrac{1}{2}\{P, x\}\Big) + \Gamma_-\Big(a^*\,\theta(x)\,a - \tfrac{1}{2}\{Q, x\}\Big).
+\end{equation}
+Specifically:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+\item $\cL_D^{\gr}$ is a bounded normal GKLS generator on $\cF(\cO)$ (with jump operators $\sqrt{\Gamma_+}\Gamma_F a^*$ and $\sqrt{\Gamma_-}\Gamma_F a$ in any parity-covariant representation $\theta(x) = \Gamma_F x \Gamma_F$), preserves fermion parity and $U(1)$ gauge invariance, and fixes the graded commutant $R_a^{\gr}$ pointwise;
+\item on the even gauge-invariant observable algebra $\cA(\cO) = \cF(\cO)_0$ (where $\theta|_{\cA(\cO)} = \id$), $\cL_D^{\gr}$ reduces identically to the untwisted generator
+\begin{equation}\label{eq:untwisted-LD}
+\cL_D(x) = i[\Delta Q, x] + \Gamma_+\Big(a x a^* - \tfrac{1}{2}\{P, x\}\Big) + \Gamma_-\Big(a^* x a - \tfrac{1}{2}\{Q, x\}\Big), \qquad x \in \cA(\cO),
+\end{equation}
+and fixes pointwise every even observable spacelike separated from $\cO$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every $y \in R_a^{\gr}$ satisfies $[y \hotimes 1, V] = 0$ and $[y \hotimes 1, H_S \hotimes 1] = 0$, so $\alpha_t^\lambda((u y) \hotimes 1) = \alpha_t^\lambda(u \hotimes 1)(y \hotimes 1)$ for all $u \in N_a$ and $y \in R_a^{\gr}$. Since $\omega_\beta$ is an even state ($\omega_\beta(b) = 0$ on odd elements), $(\id \hotimes \omega_\beta)(X(y \hotimes 1)) = (\id \hotimes \omega_\beta)(X)\,y$ for every $X \in \cF(\cO) \hotimes \cF_R$. Therefore $\widetilde{\cR}_\lambda(\tau) = \widetilde{\cR}_\lambda^{(N_a)}(\tau) \hotimes \id_{R_a^{\gr}}$, where $\widetilde{\cR}_\lambda^{(N_a)}(\tau)$ is a parity-preserving UCP map on $N_a \simeq M_2(\CC)$.
+
+Similarly, for $u \in N_a$ and homogeneous $y \in R_a^{\gr}$ of parity $|y|$, graded commutation $y a^* = (-1)^{|y|} a^* y$ and $\theta(y) = (-1)^{|y|} y$ give $a\,\theta(uy)\,a^* = (a\,\theta(u)\,a^*) y$ and $a^*\,\theta(uy)\,a = (a^*\,\theta(u)\,a) y$, so $\cL_D^{\gr} = \cL_D^{(N_a)} \hotimes \id_{R_a^{\gr}}$ and $\cL_D^{\gr}(y) = 0$ for all $y \in R_a^{\gr}$. On $N_a$, note that $a\theta(a)a^* = 0 = aaa^*$, $a\theta(P)a^* = aPa^*$, and $a\theta(Q)a^* = aQa^*$, so $\cL_D^{(N_a)}$ coincides on $N_a$ with the standard Davies generator for the two-level system coupled to the integrable KMS bath \eqref{eq:bath-corr} at Bohr frequencies $\pm\Omega$ \cite{davies1974markovian,davies1976markovian2}. Since $\widetilde{\cR}_\lambda^{(N_a)}(\tau) - e^{\tau \cL_D^{(N_a)}}$ is parity-preserving on $N_a$, Lemma~\ref{lem:klein-cb} yields
+\[
+\big\|\widetilde{\cR}_\lambda(\tau) - e^{\tau \cL_D^{\gr}}\big\|_{\cb} = \big\|\widetilde{\cR}_\lambda^{(N_a)}(\tau) - e^{\tau \cL_D^{(N_a)}}\big\|_{\cb} \longrightarrow 0
+\]
+uniformly on $[0, T]$. In any covariant representation $\theta(x) = \Gamma_F x \Gamma_F$, setting $L_+ = \Gamma_F a^*$ and $L_- = \Gamma_F a$ gives $L_+^* x L_+ = a\theta(x)a^*$, $L_+^* L_+ = P$, $L_-^* x L_- = a^*\theta(x)a$, and $L_-^* L_- = Q$, proving GKLS complete positivity on $\cF(\cO)$. On $\cA(\cO)$, $\theta = \id$, giving \eqref{eq:untwisted-LD}, and every even observable spacelike to $\cO$ lies in $(R_a^{\gr})_0$ and is fixed pointwise.
+\end{proof}
+
+\begin{corollary}[Autonomous-bath maintenance law]\label{cor:autonomous-maintenance}
+Let $\Gamma = \Gamma_+ + \Gamma_- = 2\pi J_g(\Omega) > 0$, define $\varphi_0, \varphi_1$ on $\cA(\cO)$ as in Corollary~\ref{cor:collision-maintenance}, and set $\eta_D = (\Gamma_-/\Gamma)\varphi_0 + (\Gamma_+/\Gamma)\varphi_1$. Then $\eta_D$ is faithful and invariant under $e^{\tau \cL_D}$, the Lamb shift drops out of the binary sector, $\varphi_\tau = (1 - p_\tau)\varphi_0 + p_\tau \varphi_1$ with $p_\tau = (\Gamma_+/\Gamma)(1 - e^{-\Gamma\tau})$, and
+\begin{equation}\label{eq:autonomous-power}
+\frac{k_B T}{\tau}\big[D(\varphi_0 \| \eta_D) - D(\varphi_\tau \| \eta_D)\big] = k_B T \Gamma_+ \log(1/\tau) + O(1), \qquad \Gamma_+ = 2\pi J_g(\Omega) n_\beta(\Omega).
+\end{equation}
+\end{corollary}
+
+% ============================================================================
+\section{Finite-coupling Volterra bounds, concrete all-time Dirac control, and the Zeno obstruction}\label{sec:volterra}
+% ============================================================================
+
+Because the exchange coupling \eqref{eq:bath-V} is quadratic in CAR fields, the reservoir can be eliminated \emph{exactly} without Born truncation. In this section we use the full signed Dirac Hamiltonian $D_R$ of \eqref{eq:signed-dirac} and the exact conjugate-paired thermal memory equation, resolving Material Error~2 of Version~1.
+
+For $s \ge 0$, define the exact retarded and thermal kernels using the signed Dirac operator $D_R$:
+\begin{equation}\label{eq:exact-kernels}
+K(s) = e^{i\Omega s}\langle g, e^{-i D_R s} g\rangle_{\cH_R}, \qquad
+K_+(s) = e^{-i\Omega s} C_<(s) = e^{-i\Omega s}\langle g, e^{i D_R s}(1 + e^{\beta D_R})^{-1} g\rangle_{\cH_R},
+\end{equation}
+and impose the explicit first-moment finiteness condition
+\begin{equation}\label{eq:moments}
+M_j := \int_0^\infty s^j \big(|K(s)| + |K_+(s)|\big)\,ds < \infty, \qquad j = 0, 1.
+\end{equation}
+In the massless case $m_R = 0$ with $g \in C_c^\infty(B_R(0); \CC^4)$, $D_R^2 = -\Delta$ implies by the strong Huygens principle in $3+1$ dimensions that $K(s) = 0$ identically for all $|s| > 2R$, while three-fold radial integration by parts gives $K_+(s) = O(|s|^{-3})$; hence \eqref{eq:moments} holds automatically. For $m_R > 0$, \eqref{eq:moments} holds whenever $\hat{g}(p)$ vanishes to order $\ge 1$ at the stationary threshold $p = 0$ (giving $O(|s|^{-5/2})$ decay). Define the half-sided integrals
+\begin{equation}\label{eq:kappa-def}
+\kappa := \int_0^\infty K(s)\,ds, \qquad \kappa_+ := \int_0^\infty K_+(s)\,ds.
+\end{equation}
+Since $\overline{K(s)} = K(-s)$ and $\overline{K_+(s)} = K_+(-s)$, we obtain for $\Omega > m_R \ge 0$:
+\begin{equation}\label{eq:re-kappa}
+\begin{split}
+2\,\mathrm{Re}\,\kappa &= \int_{\RR} e^{i\Omega s}\langle g, e^{-i D_R s} g\rangle\,ds
+  = 2\pi \langle g, \delta(\Omega - D_R) g\rangle \\
+  &= 2\pi J_g(\Omega) = \Gamma_+ + \Gamma_- = \Gamma,
+\end{split}
+\end{equation}
+while $2\,\mathrm{Re}\,\kappa_+ = \Gamma_+$ and $\Delta := \mathrm{Im}\,\kappa$ is the Lamb shift in \eqref{eq:graded-LD}.
+
+\begin{remark}[Why the positive-energy operator $h_R = |D_R|$ fails]\label{rem:hR-vs-DR}
+If one erroneously replaces $D_R = E_p(\Pi_+ - \Pi_-)$ in \eqref{eq:exact-kernels} by the positive-energy operator $h_R = E_p(\Pi_+ + \Pi_-)$, then $2\,\mathrm{Re}\,\kappa$ becomes $2\pi \int \frac{d^3p}{(2\pi)^3} \|\hat{g}(p)\|^2 \delta(\Omega - E_p)$, which adds the spurious negative-energy contribution $2\pi \int \langle \hat{g}(p), \Pi_-(p)\hat{g}(p)\rangle \delta(\Omega - E_p)$. For any nonzero compactly supported spinor $g$, Paley--Wiener analyticity forces $\Pi_- \hat{g} \neq 0$; in particular, for the radial datum $g_R$ of Definition~\ref{def:gR}, $\int_{S^2} \Pi_-(\sigma)\,d\sigma = \int_{S^2} \Pi_+(\sigma)\,d\sigma = 2\pi I_4$, so using $h_R$ doubles $\Gamma$ exactly.
+\end{remark}
+
+\begin{lemma}[Exact scalar memory equations]\label{lem:volterra}
+On $N_a \simeq M_2(\CC)$, the reduced interaction-picture map $\widetilde{\cR}_\lambda^{(N_a)}(\tau)$ is unital, parity-preserving, and gauge-covariant:
+\begin{equation}\label{eq:reduced-form}
+\widetilde{\cR}_\lambda^{(N_a)}(\tau)(a) = v_\lambda(\tau)\, a, \qquad
+\widetilde{\cR}_\lambda^{(N_a)}(\tau)(Q) = |v_\lambda(\tau)|^2 Q + z_\lambda(\tau)\, 1,
+\end{equation}
+where $|v_\lambda(\tau)| \le 1$, $v_\lambda(0) = 1$, $z_\lambda(0) = 0$, and $(v_\lambda, z_\lambda)$ satisfy the exact integro-differential equations
+\begin{align}
+\dot{v}_\lambda(\tau) &= -\int_0^{\tau/\lambda^2} K(s)\, v_\lambda(\tau - \lambda^2 s)\,ds, \label{eq:volterra-v}\\
+\dot{z}_\lambda(\tau) &= 2\,\mathrm{Re}\!\left[v_\lambda(\tau) \int_0^{\tau/\lambda^2} K_+(s)\, \overline{v_\lambda(\tau - \lambda^2 s)}\,ds\right]. \label{eq:volterra-z}
+\end{align}
+The Davies channel $e^{\tau \cL_D^{(N_a)}}$ has the same form \eqref{eq:reduced-form} with
+\begin{equation}\label{eq:davies-vz}
+v_D(\tau) = e^{-\kappa \tau}, \qquad z_D(\tau) = \frac{\Gamma_+}{\Gamma}\big(1 - e^{-\Gamma \tau}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $H_\lambda$ is number-preserving and quadratic on $\CC \oplus \cH_R$, the Heisenberg creation operator evolves linearly as $a^*(t) = \overline{u_\lambda(t)}\,a^* + \chi^*(f_t)$ with $u_\lambda(0) = 1$, $f_0 = 0$, and $|u_\lambda(t)|^2 + \|f_t\|^2 = 1$. Computing $i[H_\lambda, a^*] = i\Omega a^* + i\lambda \chi^*(g)$ and $i[H_\lambda, \chi^*(f)] = i\chi^*(D_R f) + i\lambda \langle g, f\rangle a^*$ yields
+\[
+\frac{d}{dt}\overline{u_\lambda(t)} = i\Omega \overline{u_\lambda(t)} + i\lambda \langle g, f_t\rangle, \qquad
+\dot{f}_t = i D_R f_t + i\lambda \overline{u_\lambda(t)}\,g.
+\]
+Solving the second equation by Duhamel's formula gives $f_t = i\lambda \int_0^t e^{i D_R(t-s)} g\,\overline{u_\lambda(s)}\,ds$. Substituting into the first equation, taking complex conjugates, and putting $v_\lambda(\tau) = e^{i\Omega \tau/\lambda^2} u_\lambda(\tau/\lambda^2)$ produces \eqref{eq:volterra-v} with $K(s) = e^{i\Omega s}\langle g, e^{-i D_R s} g\rangle$.
+
+For $Q(t) = a^*(t)a(t)$, gauge invariance of $\omega_\beta$ kills cross terms, leaving $\widetilde{\cR}_\lambda^{(N_a)}(\tau)(Q) = |v_\lambda(\tau)|^2 Q + z_\lambda(\tau) 1$ with $z_\lambda(\lambda^2 t) = \omega_\beta(\chi^*(f_t)\chi(f_t)) = \langle f_t, n_\beta(D_R) f_t\rangle$. Differentiating $z(t) = \langle f_t, n_\beta(D_R) f_t\rangle$ and noting that $\mathrm{Re}\,\langle f_t, n_\beta(D_R) i D_R f_t\rangle = 0$ (as $n_\beta(D_R)D_R$ is self-adjoint), we obtain
+\[
+\dot{z}(t) = 2\,\mathrm{Re}\,\langle f_t, n_\beta(D_R) i\lambda \overline{u_\lambda(t)} g\rangle
+= 2\lambda^2\,\mathrm{Re}\!\left[\overline{u_\lambda(t)} \int_0^t \langle g, e^{-i D_R(t-s)} n_\beta(D_R) g\rangle\, u_\lambda(s)\,ds\right].
+\]
+Taking the complex conjugate inside $\mathrm{Re}[\cdots]$ and changing to van Hove variables $\tau = \lambda^2 t$, $r = t - s$ yields \eqref{eq:volterra-z}. Notice that under the Davies replacement $v_\lambda(\tau - \lambda^2 s) \to v_D(\tau)$ and upper limit $\infty$, the oscillatory Lamb-shift phase $e^{\mp i\Delta \tau}$ cancels identically in $v_D(\tau)\overline{v_D(\tau)} = |v_D(\tau)|^2 = e^{-\Gamma\tau}$, giving $\dot{z}_D(\tau) = 2\,\mathrm{Re}(\kappa_+) e^{-\Gamma\tau} = \Gamma_+ e^{-\Gamma\tau}$ and hence \eqref{eq:davies-vz}.
+\end{proof}
+
+\begin{theorem}[Finite-coupling Davies bound]\label{thm:volterra-bound}
+Assume \eqref{eq:moments}. For every finite $T > 0$ and every nonzero $\lambda \in \RR$,
+\begin{equation}\label{eq:thm-volterra-cb}
+\sup_{0 \le \tau \le T} \big\|\widetilde{\cR}_\lambda(\tau) - e^{\tau \cL_D^{\gr}}\big\|_{\cb} \le \epsilon_{\lambda,T} := 9 \lambda^2 M_1 (1 + M_0 T)^2
+\end{equation}
+on the full local field algebra $\cF(\cO) \simeq N_a \hotimes R_a^{\gr}$, and therefore on $\cA(\cO)$ with the same constant.
+\end{theorem}
+
+\begin{proof}
+Write $v = v_D$. From \eqref{eq:volterra-v} and $|v_\lambda| \le 1$ we have $|\dot{v}_\lambda(\tau)| \le M_0$. Subtracting $\dot{v} = -\kappa v$ gives $\frac{d}{d\tau}(v_\lambda - v) = -\kappa(v_\lambda - v) + d_1(\tau) + d_2(\tau)$, where the delay defect obeys $|d_1(\tau)| \le \lambda^2 M_0 M_1$ and the tail defect obeys $|d_2(\tau)| \le R_\lambda(\tau) := \int_{\tau/\lambda^2}^\infty |K(s)|\,ds$. Since $\mathrm{Re}\,\kappa = \Gamma/2 \ge 0$, variation of constants is contractive, and Tonelli's theorem gives $\int_0^T R_\lambda(\tau)\,d\tau \le \lambda^2 \int_0^\infty s|K(s)|\,ds \le \lambda^2 M_1$. Thus
+\begin{equation}\label{eq:ET-bound}
+E_T := \sup_{0 \le \tau \le T} |v_\lambda(\tau) - v(\tau)| \le \lambda^2 M_1 (1 + M_0 T).
+\end{equation}
+Applying the same delay--tail--coefficient decomposition to \eqref{eq:volterra-z}, with $||v_\lambda|^2 - |v|^2| \le 2 E_T$ and $|\kappa_+| \le M_0$, yields for $0 \le \tau \le T$:
+\begin{equation}\label{eq:z-bound}
+|z_\lambda(\tau) - z_D(\tau)| \le 2\big[\lambda^2 M_0 M_1 T + \lambda^2 M_1 + 2 M_0 T E_T\big]
+\le 2 \lambda^2 M_1 (1 + M_0 T)(1 + 2 M_0 T).
+\end{equation}
+Now let $\Delta\Phi = \widetilde{\cR}_\lambda^{(N_a)}(\tau) - e^{\tau \cL_D^{(N_a)}}$, with $\delta v = v_\lambda - v$, $\delta w = |v_\lambda|^2 - |v|^2$, $\delta z = z_\lambda - z_D$. For any $n \ge 1$ and $X = \begin{psmallmatrix} X_{00} & X_{01} \\ X_{10} & X_{11}\end{psmallmatrix} \in M_2(M_n(\CC))$, using $\Delta\Phi(1) = 0$ and $\Delta\Phi(Q) = \delta z\, P + (\delta w + \delta z) Q$ gives
+\[
+(\id_{M_n} \otimes \Delta\Phi)(X) = \begin{pmatrix} \delta z(X_{11}-X_{00}) & \delta v\, X_{01} \\ \overline{\delta v}\, X_{10} & (\delta w + \delta z)(X_{11}-X_{00}) \end{pmatrix}.
+\]
+Splitting into diagonal and off-diagonal block matrices and using $\|X_{ij}\| \le \|X\|$, $\|X_{11}-X_{00}\| \le 2\|X\|$, and $|\delta w| \le 2|\delta v|$ gives
+\begin{equation}\label{eq:exact-cb-52}
+\|\Delta\Phi\|_{\cb} \le |\delta v| + 2(|\delta w| + |\delta z|) \le 5 E_T + 2|z_\lambda(\tau) - z_D(\tau)|.
+\end{equation}
+Substituting \eqref{eq:ET-bound}--\eqref{eq:z-bound} with $x = M_0 T \ge 0$ gives $\lambda^2 M_1 [5(1+x) + 4(1 + 3x + 2x^2)] = \lambda^2 M_1 (9 + 17x + 8x^2) \le 9\lambda^2 M_1 (1+x)^2$ (machine-checked in Lean~4.36.0). Finally, Lemma~\ref{lem:klein-cb} extends the bound with identical constant to $\cF(\cO) = N_a \hotimes R_a^{\gr}$.
+\end{proof}
+
+\begin{corollary}[Stability of the maintenance law at finite coupling]\label{cor:finite-coupling-stability}
+Let $q_* := \min\{\Gamma_+/\Gamma, \Gamma_-/\Gamma\} > 0$, fix $T > 0$, and suppose $\epsilon_{\lambda,T} \le 1$. If $\varphi_{\lambda,\tau}$ is the exact finite-coupling reduced state evolved from $\varphi_0$, then for $0 < \tau \le T$,
+\begin{equation}\label{eq:audenaert-ledger}
+\big|D(\varphi_{\lambda,\tau} \| \eta_D) - D(\varphi_\tau \| \eta_D)\big| \le h_2(\epsilon_{\lambda,T}/2) + \epsilon_{\lambda,T}|\log q_*|,
+\end{equation}
+and the power discrepancy obeys $|P_\lambda(\tau) - P_D(\tau)| \le k_B T \tau^{-1}[h_2(\epsilon_{\lambda,T}/2) + \epsilon_{\lambda,T}|\log q_*|]$. Consequently,
+\begin{equation}\label{eq:joint-regime}
+\lambda^2 \log(1/|\lambda|) = o\big(\tau \log(1/\tau)\big)
+\end{equation}
+is sufficient for the exact finite-coupling power to retain the leading coefficient $k_B T \Gamma_+$ in a joint limit $(\lambda,\tau) \to (0,0)$.
+\end{corollary}
+
+\begin{proof}
+Dualizing \eqref{eq:thm-volterra-cb} gives $\|\varphi_{\lambda,\tau}|_{N_a} - \varphi_\tau|_{N_a}\|_1 \le \epsilon_{\lambda,T}$ while the spectator state on $(R_a^{\gr})_0$ is unchanged. Applying Audenaert's sharp two-dimensional entropy-continuity inequality \cite{audenaert2007sharp} and $|\Tr[(\rho-\sigma)\log\eta_D]| \le \|\rho-\sigma\|_1 |\log q_*|$ proves \eqref{eq:audenaert-ledger}; since $h_2(c\lambda^2) = O(\lambda^2\log(1/|\lambda|))$, \eqref{eq:joint-regime} makes the error negligible relative to $\log(1/\tau)$.
+\end{proof}
+
+We now discharge the all-time translation-analyticity assumptions for one displayed compactly supported massless Dirac datum.
+
+\begin{definition}[Explicit compact massless Dirac form factor]\label{def:gR}
+Fix $\Omega > 0$, set $R = (2\Omega)^{-1}$, and define
+\begin{equation}\label{eq:gR}
+b_R(x) = \begin{cases} \exp\!\big[-(1 - |x|^2/R^2)^{-1}\big], & |x| < R, \\ 0, & |x| \ge R, \end{cases}
+\qquad g_R = N (-\Delta)^2 (b_R \xi),
+\end{equation}
+where $0 \neq \xi \in \CC^4$ and $N > 0$ normalizes $\|g_R\|_{L^2(\RR^3;\CC^4)} = 1$. Then $g_R \in C_c^\infty(B_R(0); \CC^4)$ and $\hat{g}_R(p) = N |p|^4 \hat{b}_R(p)\,\xi$.
+\end{definition}
+
+\begin{lemma}[Araki--Wyss regularity and on-shell positivity]\label{lem:araki-wyss}
+For the massless charged Dirac reservoir ($m_R = 0$) and the datum $g_R$ of \eqref{eq:gR}, under the charge-conjugate unitary gluing of the negative-energy Araki--Wyss fiber with the positive-energy multiplicity fiber, the two thermally dressed energy--angular form factors have scalar profiles
+\begin{equation}\label{eq:aw-profiles}
+\frac{u^5 \hat{b}_R(u\sigma)}{\sqrt{1 + e^{-\beta u}}}, \qquad \frac{e^{-\beta u/2} u^5 \hat{b}_R(u\sigma)}{\sqrt{1 + e^{-\beta u}}}
+\end{equation}
+multiplying $u$-independent angular spin projectors $\Pi_+(\sigma)$ and their charge conjugates. For every $0 < \theta' < \pi/\beta$, their energy translates $u \mapsto u + \theta$ and first two energy derivatives lie uniformly in $L^2(\RR \times S^2)$ for $|\mathrm{Im}\,\theta| \le \theta'$. Moreover,
+\begin{equation}\label{eq:JgR-explicit}
+J_{g_R}(\omega) = c_R\,\omega^{10}|\hat{b}_R(\omega)|^2, \qquad c_R = \frac{N^2 \|\xi\|^2}{4\pi^2} > 0,
+\end{equation}
+so $J_{g_R}(\omega) = O(\omega^{10})$ at threshold and $J_{g_R}(\Omega) > 0$.
+\end{lemma}
+
+\begin{proof}
+The massless radial spectral transform contributes one factor $u$ and $(-\Delta)^2$ contributes $u^4$; charge-conjugate gluing makes the threshold factor $u^5$ smooth across $u = 0$. The radial Fourier transform $\hat{b}_R(u\sigma) = \hat{b}_R(u)$ is an even entire function of $u$ obeying the Paley--Wiener bounds $|\partial_u^j \hat{b}_R(u + \theta)| \le C_{M,j,\theta'} e^{R|\mathrm{Im}\,\theta|}(1 + |u|)^{-M}$ for every $M \in \NN$ and $j = 0,1,2$. Both thermal weights $(1 + e^{-\beta u})^{-1/2}$ and $(1 + e^{\beta u})^{-1/2}$ are analytic and uniformly bounded with all derivatives on every closed substrip $|\mathrm{Im}\,u| \le \theta' < \pi/\beta$ (the nearest branch points lie at $\mathrm{Im}\,u = \pm \pi/\beta$). Hence the translated profiles \eqref{eq:aw-profiles} and their derivatives are uniformly in $L^2(\RR \times S^2)$ on $|\mathrm{Im}\,\theta| \le \theta'$. On the sphere, $\int_{S^2} \Pi_+(\sigma)\,d\sigma = 2\pi I_4$ (the odd $\balpha\cdot\sigma$ term integrates to zero), yielding \eqref{eq:JgR-explicit}. Finally, because $0 < \Omega r < \Omega R = 1/2 < \pi$ on $(0, R)$, $\hat{b}_R(\Omega) = 4\pi \int_0^R r^2 b_R(r)\frac{\sin(\Omega r)}{\Omega r}\,dr > 0$, proving $J_{g_R}(\Omega) > 0$.
+\end{proof}
+
+\begin{theorem}[Concrete all-time compact-Dirac approximation]\label{thm:concrete-all-time}
+Consider the autonomous exchange model \eqref{eq:bath-V} with $m_R = 0$, $g = g_R$ from Definition~\ref{def:gR}, and a product initial state with the reservoir in $\omega_\beta$. Include the second-order Lamb shift in $\cL_D^{\gr}$. There exist $\lambda_0 = \lambda_0(\beta,\Omega,R,\xi) > 0$ and $C < \infty$ such that
+\begin{equation}\label{eq:all-time-Olam}
+\sup_{t \ge 0} \big\|\cR_\lambda(t) - e^{t(\cL_S + \lambda^2 \cL_D^{\gr})}\big\|_{\cb} \le C |\lambda|, \qquad 0 < |\lambda| \le \lambda_0,
+\end{equation}
+on $\cF(\cO) \simeq N_a \hotimes R_a^{\gr}$ (and on $\cA(\cO)$ with $\cL_D$), where $\cR_\lambda(t) = (\id \hotimes \omega_\beta)\circ \alpha_t^\lambda(\cdot \hotimes 1)$. No additional reduced-residue or reduced-remainder hypothesis is assumed.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:klein-cb}, it suffices to prove the bound on $N_a \simeq M_2(\CC)$ and extend by $\hotimes \id_{R_a^{\gr}}$ with identical cb norm. Under a Klein representation of $N_a \hotimes \cF_R$, the parity-even exchange $V$ becomes a finite sum $\sum_j G_j \otimes \phi_j(g_R)$ of bounded self-adjoint qubit matrices $G_j$ tensored with CAR field quadratures $\phi_j$, commuting with the free dynamics and the even KMS state. The reduced dynamics on $N_a$ therefore belongs to the thermal free-Fermi resonance class of Merkli--Starr \cite{merkli2009resonance}, with the Dirac spin--charge multiplicity simply enlarging the finite angular fiber $L^2(S^2) \otimes \CC^8$. Lemma~\ref{lem:araki-wyss} verifies their energy-translation analyticity hypothesis on $|\mathrm{Im}\,\theta| \le \theta' < \pi/\beta$, and \eqref{eq:JgR-explicit} verifies simple Fermi-golden-rule splitting of the four Davies eigenvalues $0, -\Gamma, -\Gamma/2 \pm i\Delta$ with $\Gamma > 0$. Spectral deformation of the Liouvillian \cite{merkli2009resonance} yields
+\[
+\cR_\lambda^{(N_a)}(t) = \sum_{j=0}^3 e^{i t z_j(\lambda)} \widehat{P}_j(\lambda) + \widehat{E}_\lambda(t), \qquad
+z_j(\lambda) = e_j + \lambda^2 z_j^{(2)} + O(\lambda^4), \quad \widehat{P}_j(\lambda) = \widehat{P}_j^{(0)} + O(|\lambda|),
+\]
+with $\sup_{t \ge 0}\|\widehat{E}_\lambda(t)\| \le C|\lambda|$. For each decaying resonance ($\mathrm{Im}\,z_j^{(2)} \ge \Gamma/2 > 0$), $\sup_{t\ge 0} \lambda^4 t e^{-c\lambda^2 t} = O(\lambda^2)$, while residue and contour errors are $O(|\lambda|)$. Equivalence of operator and cb norms on the fixed space $M_2(\CC)$ ($\|\Phi\|_{\cb} \le 2\|\Phi\|$) and Lemma~\ref{lem:klein-cb} complete the proof.
+\end{proof}
+
+\begin{hypothesis}[Quadratic reduced resonance refinement]\label{hyp:quad-refinement}
+For a translation-analytic Dirac datum with the simple FGR resonances of Theorem~\ref{thm:concrete-all-time}, assume after taking the reservoir KMS expectation the reduced bounds $z_j(\lambda) = e_j + \lambda^2 z_j^{(2)} + O(\lambda^4)$, $\widehat{P}_j(\lambda) = \widehat{P}_j^{(0)} + O(\lambda^2)$, $\|\widehat{E}_\lambda(t)\|_{\cb} \le C \lambda^2 e^{-c\lambda^2 t}$, and the stationary matching bound $\|\rho_\infty(\lambda) - \rho_{\beta,S}\|_1 \le C \lambda^2$, uniformly for small real $\lambda$. These are independent coefficient-level hypotheses, not claimed from Lemma~\ref{lem:araki-wyss} alone.
+\end{hypothesis}
+
+\begin{theorem}[Conditional quadratic all-time refinement]\label{thm:quad-all-time}
+Under Hypothesis~\ref{hyp:quad-refinement}, with the Lamb shift included in $\cL_D^{\gr}$, there exist $\lambda_0, C < \infty$ such that, on $\cF(\cO) \simeq N_a \hotimes R_a^{\gr}$,
+\begin{equation}\label{eq:all-time-Olam2}
+\sup_{\tau \ge 0} \big\|\widetilde{\cR}_\lambda(\tau) - e^{\tau \cL_D^{\gr}}\big\|_{\cb} \le C \lambda^2, \qquad 0 < |\lambda| \le \lambda_0.
+\end{equation}
+Keeping the exact pole positions, residues, and stationary state yields a resonance approximation $\cR_\lambda^{\mathrm{res}}(t)$ with exponentially decaying error (not automatically completely positive); if in addition these reduced data admit a trace-preserving GKLS embedding $e^{t\cM(\lambda)}$ with invariant state $\rho_\infty(\lambda)$ (as in \cite{merkli2020quantum}), then $\|\cR_\lambda(t) - e^{t\cM(\lambda)}\|_{\cb} \le C(|\lambda| + \lambda^2 t) e^{-c\lambda^2 t}$ for all $t \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Identical to Theorem~\ref{thm:concrete-all-time}, substituting the $O(\lambda^2)$ reduced residue, stationary-matching, and contour bounds of Hypothesis~\ref{hyp:quad-refinement} (noting that reservoir parity $\lambda \mapsto -\lambda$ leaves $\omega_\beta$ invariant, so $\cR_\lambda$ is even in $\lambda$), and applying Lemma~\ref{lem:klein-cb} to lift from $N_a$ to $\cF(\cO)$. Under the GKLS-embedding clause, the renormalized construction of \cite{merkli2020quantum} gives the exponentially decaying bound.
+\end{proof}
+
+We now prove the complementary short-time Zeno obstruction directly in the $C^*$/von Neumann interaction picture, with \emph{no} boundedness assumption on $H_R$ and \emph{no} trace-class assumption---covering the unbounded Dirac KMS bath of Section~\ref{sec:autonomous} verbatim.
+
+\begin{proposition}[Fixed-coupling Zeno obstruction for unbounded reservoirs]\label{prop:zeno}
+Let $\alpha_t^0 = \alpha_t^S \hotimes \beta_t$ be any uncoupled autonomous dynamics (with arbitrarily unbounded reservoir generator $\delta_R$), let $V = V^*$ be a \emph{bounded} self-adjoint interaction, and let $\alpha_t^\lambda$ be the perturbed dynamics generated by $\delta_\lambda = \delta_S + \delta_R + i\lambda[V, \cdot]$. Suppose $\alpha_t^S(Q) = Q$ for a projection $Q = 1 - P$, and let $\Psi_0 = \varphi_0 \hotimes \omega_R$ be a product state with $\varphi_0(Q) = 0$ and $\omega_R \circ \beta_t = \omega_R$. Then, for every $\lambda \in \RR$ and every $t \ge 0$,
+\begin{equation}\label{eq:zeno-nonasymp}
+0 \le \Psi_0\big(\alpha_t^\lambda(Q \hotimes 1)\big) \le \lambda^2 \|V\|^2 t^2 + \frac{4}{3}(|\lambda|\|V\| t)^3.
+\end{equation}
+If $(u, s) \mapsto \Psi_0(V(u)(Q \hotimes 1)V(s))$ (where $V(s) = \alpha_s^0(V)$) is continuous at $(0,0)$, then
+\begin{equation}\label{eq:zeno-exact-t2}
+\lim_{t \downarrow 0} \frac{\Psi_0\big(\alpha_t^\lambda(Q \hotimes 1)\big)}{t^2} = \lambda^2 \Psi_0\big(V (Q \hotimes 1) V\big) \ge 0.
+\end{equation}
+For the autonomous Dirac KMS bath \eqref{eq:bath-V} with $\varphi_0(P) = 1$, $\Psi_0(V(Q\hotimes 1)V) = C_<(0)$. Consequently, the exact physical-time support-leakage derivative at any fixed $\lambda$ is zero: the Davies $t\log(1/t)$ singularity is necessarily a kinetic joint-limit phenomenon \eqref{eq:joint-regime}, never a literal fixed-$\lambda$, $t \downarrow 0$ law.
+\end{proposition}
+
+\begin{proof}
+Since $\alpha_t^S(Q) = Q$ and $\omega_R \circ \beta_t = \omega_R$, the interaction-picture cocycle $\gamma_t^\lambda = \alpha_{-t}^0 \circ \alpha_t^\lambda$ satisfies $\Psi_0(\alpha_t^\lambda(Q \hotimes 1)) = \Psi_0(\gamma_t^\lambda(Q \hotimes 1))$. Because $V(s) = \alpha_s^0(V)$ is bounded with $\|V(s)\| = \|V\|$, the Dyson expansion converges in norm for all $t \ge 0$:
+\[
+\gamma_t^\lambda(Q \hotimes 1) = Q \hotimes 1 + i\lambda \int_0^t [V(s), Q \hotimes 1]\,ds - \lambda^2 \int_0^t \int_0^s [V(u), [V(s), Q \hotimes 1]]\,du\,ds + R_3(t),
+\]
+with $\|R_3(t)\| \le \frac{(2|\lambda|\|V\| t)^3}{6} = \frac{4}{3}(|\lambda|\|V\| t)^3$. By the Cauchy--Schwarz inequality, $|\Psi_0((Q\hotimes 1)X)|^2 \le \Psi_0(Q\hotimes 1)\Psi_0(X^*X) = 0$, so $\Psi_0((Q\hotimes 1)X) = \Psi_0(X(Q\hotimes 1)) = 0$ for every bounded $X$. Thus the zeroth- and first-order terms vanish identically, while the double-commutator identity (machine-checked in Lean~4.36.0) yields
+\[
+-\Psi_0\big([V(u), [V(s), Q\hotimes 1]]\big) = \Psi_0\big(V(u)(Q\hotimes 1)V(s) + V(s)(Q\hotimes 1)V(u)\big).
+\]
+Integrating over $0 \le u \le s \le t$ gives $\lambda^2 \Psi_0\!\big(W_t (Q \hotimes 1) W_t\big)$ with $W_t = \int_0^t V(s)\,ds$, $\|W_t\| \le \|V\| t$, proving \eqref{eq:zeno-nonasymp} and \eqref{eq:zeno-exact-t2}. For \eqref{eq:bath-V}, $V(Q\hotimes 1)V = (B^* a) Q (a^* B) = P(B^* B)$, whose expectation in $\varphi_0 \hotimes \omega_\beta$ is $\varphi_0(P)\omega_\beta(B^*B) = C_<(0)$.
+\end{proof}
+
+% ============================================================================
+\section{Relative-Cauchy completion, exact causal factorization, and the locality obstruction}\label{sec:covariant}
+% ============================================================================
+
+We now construct the background-covariant two-Dirac-field theory on arbitrary globally hyperbolic spin spacetimes \cite{brunetti2003generally,sanders2010locally,baer2015green,fewster2020quantum}, fixing the causal factorization order (Material Error~3 of Version~1), proving the exact infinite-rank locality obstruction, and tightening the stationary Feshbach bridge.
+
+Let $\mathbf{M} = (M, g, \mathfrak{s})$ be an oriented, time-oriented, globally hyperbolic four-dimensional spin spacetime, with two charged spinor bundles $S_S, S_R \to M$, formally self-adjoint Dirac operators $D_S, D_R$, and $D_0 = D_S \oplus D_R$. For a smooth compactly supported bundle morphism $\kappa : S_R \to S_S$ with support $K = \supp\kappa$, define the gauge-neutral, formally self-adjoint zeroth-order coupling
+\begin{equation}\label{eq:covariant-D}
+R_\kappa = \begin{pmatrix} 0 & \kappa \\ \kappa^\dagger & 0 \end{pmatrix}, \qquad D_{\lambda,\kappa} = D_0 + \lambda R_\kappa, \qquad \lambda \in \RR.
+\end{equation}
+Let $G_0^+, G_{\lambda,\kappa}^+$ be the \emph{retarded} Green operators ($\supp G^+ f \subset J^+(\supp f)$) and $G_0^-, G_{\lambda,\kappa}^-$ the \emph{advanced} Green operators ($\supp G^- f \subset J^-(\supp f)$), with $S_0 := G_0^- - G_0^+$. The retarded (past) and advanced (future) M\o ller maps on spacelike-compact solution spaces are
+\begin{equation}\label{eq:moller-maps}
+r_{\lambda,\kappa}^\pm = 1 - \lambda G_{\lambda,\kappa}^\pm R_\kappa : \Sol_{\mathrm{sc}}(D_0) \to \Sol_{\mathrm{sc}}(D_{\lambda,\kappa}), \qquad
+(r_{\lambda,\kappa}^\pm)^{-1} = 1 + \lambda G_0^\pm R_\kappa,
+\end{equation}
+verified directly from the resolvent identities $G_{\lambda,\kappa}^\pm - G_0^\pm = -\lambda G_{\lambda,\kappa}^\pm R_\kappa G_0^\pm = -\lambda G_0^\pm R_\kappa G_{\lambda,\kappa}^\pm$ (machine-checked in Lean~4.36.0). Note carefully the identification regions:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item $r_{\lambda,\kappa}^+ \phi = \phi$ on $M \setminus J^+(K)$ (the \emph{past} identification region, e.g.\ on any Cauchy surface $\Sigma_- \prec K$);
+\item $r_{\lambda,\kappa}^- \phi = \phi$ on $M \setminus J^-(K)$ (the \emph{future} identification region, e.g.\ on any Cauchy surface $\Sigma_+ \succ K$).
+\end{itemize}
+Accordingly, the Fewster--Verch \emph{past-to-future} relative Cauchy scattering map on $\Sol_{\mathrm{sc}}(D_0)$ is
+\begin{equation}\label{eq:fwd-scattering}
+s_{\lambda,\kappa} := (r_{\lambda,\kappa}^-)^{-1} r_{\lambda,\kappa}^+ = (1 + \lambda G_0^- R_\kappa)(1 - \lambda G_{\lambda,\kappa}^+ R_\kappa),
+\end{equation}
+which maps past Cauchy data on $\Sigma_-$ forward across $K$ to future Cauchy data on $\Sigma_+$.
+
+\begin{theorem}[Covariant relative-Cauchy Dirac coupling and causal factorization]\label{thm:covariant-scattering}
+For every $(\mathbf{M}, \kappa)$ and $\lambda \in \RR$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+\item $D_{\lambda,\kappa}$ is Green-hyperbolic and possesses unique retarded and advanced Green operators $G_{\lambda,\kappa}^\pm$;
+\item $s_{\lambda,\kappa} = (r_{\lambda,\kappa}^-)^{-1} r_{\lambda,\kappa}^+$ is unitary on the completed one-particle CAR Hilbert space and induces a gauge- and parity-preserving CAR automorphism
+\begin{equation}\label{eq:Theta-def}
+\Theta_{\lambda,\kappa} = \CAR\big[(r_{\lambda,\kappa}^-)^{-1} r_{\lambda,\kappa}^+\big];
+\end{equation}
+\item $(\mathbf{M}, \kappa) \mapsto \Theta_{\lambda,\kappa}$ is natural under orientation-, time-orientation-, metric-, and spin-preserving causally convex embeddings carrying $\kappa$ to $\kappa'$;
+\item $\Theta_{\lambda,\kappa}$ fixes pointwise every local algebra in the causal complement $K^\perp = M \setminus [J^+(K) \cup J^-(K)]$;
+\item (\emph{Causal factorization}) if $K_1 = \supp\kappa_1$ is causally later than $K_2 = \supp\kappa_2$ (meaning $K_2 \cap J^+(K_1) = \emptyset$, so there exist Cauchy surfaces $\Sigma_- \prec K_2 \prec \Sigma_0 \prec K_1 \prec \Sigma_+$), then the past-to-future scattering maps factorize in forward chronological order:
+\begin{equation}\label{eq:causal-fact-fwd}
+s_{\lambda,\kappa_1+\kappa_2} = s_{\lambda,\kappa_1} s_{\lambda,\kappa_2}, \qquad
+\Theta_{\lambda,\kappa_1+\kappa_2} = \Theta_{\lambda,\kappa_1} \circ \Theta_{\lambda,\kappa_2},
+\end{equation}
+whereas the inverse (future-to-past) scattering map $s_{\lambda,\kappa}^{\mathrm{bwd}} := (r_{\lambda,\kappa}^+)^{-1} r_{\lambda,\kappa}^- = s_{\lambda,\kappa}^{-1}$ obeys the exact reverse order $s_{\lambda,\kappa_1+\kappa_2}^{\mathrm{bwd}} = s_{\lambda,\kappa_2}^{\mathrm{bwd}} s_{\lambda,\kappa_1}^{\mathrm{bwd}}$. For causally disjoint $K_1, K_2$, both orders coincide and $\Theta_{\lambda,\kappa_1}, \Theta_{\lambda,\kappa_2}$ commute.
+\end{enumerate}
+All statements descend to the even gauge-invariant observable algebra.
+\end{theorem}
+
+\begin{proof}
+Items (i)--(iv) follow from B\"ar's stability of Green hyperbolicity under zeroth-order perturbations \cite{baer2015green}, invariance of the Dirac inner product $(\phi,\psi)_\Sigma = \int_\Sigma \overline{\phi}\gamma(n_\Sigma)\psi\,d\Sigma$ under formally self-adjoint evolution, uniqueness of $G_{\lambda,\kappa}^\pm$ under causally convex embeddings, and finite propagation on $K^\perp$.
+
+For item (v), let $\phi_- \in \Sol_{\mathrm{sc}}(D_0)$ and set $\psi = r_{\lambda,\kappa_1+\kappa_2}^+ \phi_- \in \Sol_{\mathrm{sc}}(D_{\lambda,\kappa_1+\kappa_2})$. On the past region $M \setminus J^+(K_1 \cup K_2)$ (containing $\Sigma_-$), $\psi = \phi_-$. Since $K_1$ lies strictly to the future of $\Sigma_0$, $\psi$ solves $D_{\lambda,\kappa_2}\psi = 0$ on the causal past of $\Sigma_0$, hence agrees on $\Sigma_0$ with $r_{\lambda,\kappa_2}^+ \phi_-$ and therefore with the free solution $\phi_0 = (r_{\lambda,\kappa_2}^-)^{-1} r_{\lambda,\kappa_2}^+ \phi_- = s_{\lambda,\kappa_2}\phi_-$. To the future of $\Sigma_0$, $K_2$ does not meet $J^+(\Sigma_0)$, so $\psi$ solves $D_{\lambda,\kappa_1}\psi = 0$ there with Cauchy data $\phi_0$ on $\Sigma_0$, hence equals $r_{\lambda,\kappa_1}^+ \phi_0$ on $J^+(\Sigma_0)$ and agrees on $\Sigma_+$ with $(r_{\lambda,\kappa_1}^-)^{-1} r_{\lambda,\kappa_1}^+ \phi_0 = s_{\lambda,\kappa_1} s_{\lambda,\kappa_2}\phi_-$. Thus $s_{\lambda,\kappa_1+\kappa_2} = s_{\lambda,\kappa_1} s_{\lambda,\kappa_2}$. As an explicit perturbative check at $O(\lambda^2)$, expanding \eqref{eq:fwd-scattering} gives $s_{\lambda,\kappa} = 1 + \lambda S_0 R_\kappa - \lambda^2 S_0 R_\kappa G_0^+ R_\kappa + O(\lambda^3)$; causal ordering forces $R_{\kappa_2} G_0^+ R_{\kappa_1} = 0$ and $R_{\kappa_1} G_0^- R_{\kappa_2} = 0$, hence $-R_{\kappa_1} G_0^+ R_{\kappa_2} = +R_{\kappa_1} S_0 R_{\kappa_2}$, so the $O(\lambda^2)$ cross term is $+\lambda^2 S_0 R_{\kappa_1} S_0 R_{\kappa_2}$, matching $s_{\lambda,\kappa_1} s_{\lambda,\kappa_2}$. Taking inverses gives $s_{\lambda,\kappa_1+\kappa_2}^{\mathrm{bwd}} = s_{\lambda,\kappa_2}^{\mathrm{bwd}} s_{\lambda,\kappa_1}^{\mathrm{bwd}}$ (with $O(\lambda^2)$ cross term $+\lambda^2 S_0 R_{\kappa_2} S_0 R_{\kappa_1}$). Both identities are verified in Lean~4.36.0 and nonperturbatively on an exact discrete causal chain in SymPy (Section~\ref{sec:verification}).
+\end{proof}
+
+\begin{proposition}[Exact rank-one locality obstruction]\label{prop:locality-obstruction}
+Let $\Sigma$ be a smooth spacelike Cauchy surface meeting the interior of $K = \supp\kappa$. If $R_\kappa|_\Sigma$ is nonzero on a subset of positive measure, then multiplication by $R_\kappa|_\Sigma$ on the one-particle Cauchy space has infinite rank and cannot equal a finite-rank exchange $|f\rangle\langle g| + |g\rangle\langle f|$. Moreover, the free Minkowski Dirac Hamiltonian has no nonzero compactly supported stationary one-particle eigenmode, and no smooth local static potential admits a compactly supported Dirac bound state under the unique continuation property \cite{baer2001semibounded}.
+\end{proposition}
+
+\begin{proof}
+Pick infinitely many smooth Cauchy data with mutually disjoint supports inside $\{x \in \Sigma : R_\kappa(x) \neq 0\}$ and values outside $\ker R_\kappa(x)$; their images are nonzero and pairwise orthogonal, proving infinite rank. The free Minkowski Dirac operator has purely absolutely continuous spectrum, and for a smooth local static potential, ellipticity of the spatial Dirac operator and unique continuation forbid compactly supported eigenfunctions \cite{baer2001semibounded}.
+\end{proof}
+
+To bridge the strictly local coupling \eqref{eq:covariant-D} back to the Davies limit, specialize to a stationary slab of $\mathbf{M}$ with a covariantly specified static external potential in $D_S$ whose uncoupled one-particle Hamiltonian $h_0$ has a normalized simple bound mode $f$ of energy $\Omega$ separated from the remaining spectrum. Put
+\begin{equation}\label{eq:feshbach-defs}
+P_f = |f\rangle\langle f|, \qquad Q_f = 1 - P_f, \qquad g = Q_f R_\kappa f, \qquad h_{Q,\mu} = Q_f(h_0 + \mu R_\kappa) Q_f,
+\end{equation}
+noting that $P_f R_\kappa P_f = 0$ because $R_\kappa$ is off-diagonal across species.
+
+\begin{lemma}[Exact stationary Feshbach equation]\label{lem:feshbach}
+Within a stationary coupling plateau, the bound-mode survival amplitude $u_\lambda(t) = \langle f, e^{-i h_\lambda t} f\rangle$ obeys
+\begin{equation}\label{eq:feshbach-volterra}
+\dot{u}_\lambda(t) + i\Omega u_\lambda(t) + \lambda^2 \int_0^t K_\lambda(t-s) u_\lambda(s)\,ds = 0, \qquad K_\mu(s) = \langle g, e^{-i h_{Q,\mu} s} g\rangle.
+\end{equation}
+Preparing the complementary modes $Q_f \cH$ in the gauge-invariant quasi-free $\beta$-KMS state of $h_{Q,\lambda}$, the reduced bound-mode CAR channel is gauge-covariant and quasi-free, and its thermal injection coefficient obeys \eqref{eq:volterra-z} with $\widetilde{K}_{+,\lambda}(s) = e^{-i\Omega s} K_{+,\lambda}(s)$, where $K_{+,\mu}(s) = \langle g, e^{i h_{Q,\mu} s} (1 + e^{\beta h_{Q,\mu}})^{-1} g\rangle$.
+\end{lemma}
+
+\begin{proof}
+Projecting the one-particle Schr\"odinger equation for $e^{-i h_\lambda t} f$ onto $P_f$ and $Q_f$ and applying Duhamel's formula to the $Q_f$-component gives \eqref{eq:feshbach-volterra}; CAR second quantization with the quasi-free KMS state on $Q_f \cH$ yields the thermal injection equation exactly as in Lemma~\ref{lem:volterra}.
+\end{proof}
+
+Introduce the uniform Feshbach moment and Lipschitz constants (taken as explicit conditional hypotheses of the quantitative bridge):
+\begin{equation}\label{eq:feshbach-constants}
+\begin{split}
+M_j &= \sup_{|\mu|\le\lambda_0} \int_0^\infty s^j \big(|K_\mu(s)| + |K_{+,\mu}(s)|\big)\,ds, \qquad j=0,1, \\
+L_0 &= \sup_{0 < |\mu| \le \lambda_0} \frac{1}{|\mu|} \int_0^\infty \big(|K_\mu(s) - K_0(s)| + |K_{+,\mu}(s) - K_{+,0}(s)|\big)\,ds.
+\end{split}
+\end{equation}
+
+\begin{theorem}[Conditional covariant-to-Davies quantitative bridge]\label{thm:feshbach-bridge}
+Assume \eqref{eq:feshbach-constants} are finite and that the on-shell Fermi-golden-rule rate of $(K_0, K_{+,0})$ at $\Omega$ is strictly positive. Let $\widetilde{\cR}_\lambda^{\mathrm{loc}}(\tau)$ be the exact selected-bound-mode interaction-picture channel and $e^{\tau \cL_D^{(0)}}$ the Davies channel of $(\widetilde{K}_0, \widetilde{K}_{+,0})$. Then, for $|\lambda| \le \lambda_0$,
+\begin{equation}\label{eq:feshbach-bound}
+\sup_{0 \le \tau \le T} \big\|\widetilde{\cR}_\lambda^{\mathrm{loc}}(\tau) - e^{\tau \cL_D^{(0)}}\big\|_{\cb}
+\le 9\Big[\lambda^2 M_1 (1 + M_0 T)^2 + |\lambda| L_0 T (1 + M_0 T)\Big].
+\end{equation}
+If $Q_f R_\kappa Q_f = 0$, then $L_0 = 0$ and \eqref{eq:feshbach-bound} reduces to Theorem~\ref{thm:volterra-bound}; for any nonzero strictly local multiplier this finite-rank degeneracy is excluded by Proposition~\ref{prop:locality-obstruction}. Consequently, in the generic local case $L_0 > 0$, the sufficient joint maintenance regime narrows from \eqref{eq:joint-regime} to $|\lambda|\log(1/|\lambda|) = o(\tau\log(1/\tau))$.
+\end{theorem}
+
+\begin{proof}
+Setting $v_\lambda(\tau) = e^{i\Omega \tau/\lambda^2} u_\lambda(\tau/\lambda^2)$, Lemma~\ref{lem:feshbach} becomes \eqref{eq:volterra-v}--\eqref{eq:volterra-z} with $\widetilde{K}_\lambda(s) := e^{i\Omega s} K_\lambda(s)$ and $\widetilde{K}_{+,\lambda}(s) := e^{-i\Omega s} K_{+,\lambda}(s)$. Since $|e^{\pm i\Omega s}| = 1$, $|\widetilde{K}_\mu(s)| = |K_\mu(s)|$ and $|\widetilde{K}_\mu(s) - \widetilde{K}_0(s)| = |K_\mu(s) - K_0(s)|$ (and likewise for $\widetilde{K}_{+,\mu}$). Repeating the proof of Theorem~\ref{thm:volterra-bound} uniformly via \eqref{eq:feshbach-constants} adds at most $|\lambda| L_0 T$ to $E_T^{\mathrm{loc}}$, giving $E_T^{\mathrm{loc}} \le \lambda^2 M_1(1 + M_0 T) + |\lambda| L_0 T$ and
+\[
+|z_\lambda(\tau) - z_D^{(0)}(\tau)| \le 2\big[\lambda^2 M_1(1 + M_0 T)(1 + 2 M_0 T) + |\lambda| L_0 T (1 + 2 M_0 T)\big].
+\]
+Substituting into \eqref{eq:exact-cb-52} yields $\lambda^2 M_1(9 + 17x + 8x^2) + |\lambda| L_0 T (9 + 8x) \le 9[\lambda^2 M_1(1+x)^2 + |\lambda| L_0 T(1+x)]$ for $x = M_0 T \ge 0$ (machine-checked in Lean~4.36.0).
+\end{proof}
+
+% ============================================================================
+\section{Soft support, faithful-family saturation, and the conditional corridor}
+% ============================================================================
+
+Let $P + Q = 1$ in finite dimension, let $\rho = P\rho P$ be faithful on $P\cH$, let $\tau = Q\tau Q$ be faithful on $Q\cH$, and define the faithful softened target
+\begin{equation}\label{eq:soft-target}
+\rho_\varepsilon = (1 - \varepsilon)\rho + \varepsilon \tau, \qquad 0 < \varepsilon < 1.
+\end{equation}
+
+\begin{theorem}[Exact soft-boundary entropy identity]\label{thm:soft-boundary}
+Let $\cL$ be a bounded trace-preserving Hermiticity-preserving generator, $X_\varepsilon = \cL(\rho_\varepsilon)$, and $b_\varepsilon = \Tr(Q X_\varepsilon)$. Then
+\begin{equation}\label{eq:soft-exact}
+\left.\frac{d}{dt} S(e^{t\cL}\rho_\varepsilon)\right|_{t=0} = b_\varepsilon \log\frac{1-\varepsilon}{\varepsilon} - \Tr(P X_\varepsilon P \log\rho) - \Tr(Q X_\varepsilon Q \log\tau).
+\end{equation}
+If $e^{t\cL}$ is positive for $t \ge 0$, then $a = \Tr[Q\cL(\rho)] \ge 0$, and for fixed $\rho, \tau, \cL, H$:
+\begin{equation}\label{eq:soft-cutoff}
+-\left.\frac{d}{dt} F(e^{t\cL}\rho_\varepsilon)\right|_{t=0} = k_B T a \log(1/\varepsilon) + O(1), \qquad \varepsilon \downarrow 0.
+\end{equation}
+Adding a Hamiltonian term $-i[K, \cdot]$ leaves both $b_\varepsilon$ and \eqref{eq:soft-exact} unchanged.
+\end{theorem}
+
+\begin{proof}
+Because $\rho_\varepsilon$ is faithful and $\Tr X_\varepsilon = 0$, $\left.\frac{d}{dt} S(e^{t\cL}\rho_\varepsilon)\right|_{t=0} = -\Tr(X_\varepsilon \log\rho_\varepsilon)$, with $\log\rho_\varepsilon = P(\log(1-\varepsilon) + \log\rho)P + Q(\log\varepsilon + \log\tau)Q$. Off-diagonal blocks of $X_\varepsilon$ drop out, and $\Tr(P X_\varepsilon) = -b_\varepsilon$, giving \eqref{eq:soft-exact}. Since $b_\varepsilon = (1-\varepsilon)a + \varepsilon\Tr[Q\cL(\tau)] = a + O(\varepsilon)$, $\varepsilon\log(1/\varepsilon) \to 0$, and the two block-log traces and $-\Tr(H X_\varepsilon)$ remain bounded as $\varepsilon \downarrow 0$, \eqref{eq:soft-cutoff} follows. Cyclicity gives $\Tr(Q[K,\rho_\varepsilon]) = 0$ and $\Tr([K,\rho_\varepsilon]\log\rho_\varepsilon) = 0$.
+\end{proof}
+
+\begin{example}[One-way two-level crossover]\label{ex:two-level}
+Let $J = |1\rangle\langle 0|$, $\cL = \gamma \mathcal{D}[J]$, $H = 0$, and $\rho_\varepsilon = \mathrm{diag}(1-\varepsilon, \varepsilon)$. Then $p_\varepsilon(t) = 1 - (1-\varepsilon)e^{-\gamma t}$ and $\Pi_\varepsilon(t) = k_B T t^{-1}[h_2(p_\varepsilon(t)) - h_2(\varepsilon)]$ obeys $\lim_{t\downarrow 0} \Pi_\varepsilon(t) = k_B T \gamma (1-\varepsilon)\log\frac{1-\varepsilon}{\varepsilon}$ at fixed $\varepsilon > 0$, while $\Pi_0(t) = k_B T \gamma \log(1/t) + O(1)$ (Figure~\ref{fig:soft-sat}(a)).
+\end{example}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_soft_boundary_and_saturation.pdf}
+\caption{\textbf{(a)} Exact two-level soft-boundary crossover from Example~\ref{ex:two-level} ($k_B T = \gamma = 1$): any fixed full-rank floor $\varepsilon > 0$ replaces the $\log(1/t)$ divergence by a finite plateau of height $(1-\varepsilon)\log\frac{1-\varepsilon}{\varepsilon} \approx \log(1/\varepsilon)$, while $\varepsilon = 0$ retains the rank-boundary singularity. \textbf{(b)} Faithful-family exponent saturation from Theorem~\ref{thm:faithful-saturation} ($\kappa_+ = 0.35$, $\kappa_- = 0.65$): choosing faithful states $\varphi_{t^\alpha}$ at refresh time $t$ yields $P_{t^\alpha}(t)/[k_B T \kappa_+ \log(1/t)] \to \min\{\alpha, 1\}$, recovering the full singular coefficient whenever $\alpha \ge 1$.}
+\label{fig:soft-sat}
+\end{figure}
+
+\begin{theorem}[Faithful-family realization and exponent saturation]\label{thm:faithful-saturation}
+Let $\varphi_0, \varphi_1, \eta_r$, and $(\Phi_t)$ be as in Theorem~\ref{thm:typeIII-exact}, with $\Lambda = \kappa_+ + \kappa_-$, $\pi = \kappa_+/\Lambda$, and $\varphi_\varepsilon = (1-\varepsilon)\varphi_0 + \varepsilon\varphi_1$. Every $\varphi_\varepsilon$ ($0 < \varepsilon < 1$) is faithful on $\cM$, with exact orbit $\Phi_{t,*}\varphi_\varepsilon = (1 - p_\varepsilon(t))\varphi_0 + p_\varepsilon(t)\varphi_1$, $p_\varepsilon(t) = \pi + (\varepsilon - \pi)e^{-\Lambda t}$. Defining $P_\varepsilon(t) = k_B T t^{-1}[D(\varphi_\varepsilon \| \eta_r) - D(\Phi_{t,*}\varphi_\varepsilon \| \eta_r)]$, for every $\alpha > 0$ the faithful family $\varepsilon(t) = t^\alpha$ satisfies
+\begin{equation}\label{eq:faithful-sat}
+P_{t^\alpha}(t) = k_B T \kappa_+ \min\{\alpha, 1\}\,\log(1/t) + O(1), \qquad t \downarrow 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Each $\varphi_\varepsilon$ ($0 < \varepsilon < 1$) is faithful since $P + Q = 1$ and $\varphi_0, \varphi_1$ are faithful on $P\cM P, Q\cM Q$. Bidirectional data processing (as in Theorem~\ref{thm:typeIII-exact}) gives $D(\varphi_p \| \eta_r) = (1-p)\log\frac{1-p}{1-\pi} + p\log\frac{p}{\pi}$. Put $\Delta p = p_\varepsilon(t) - \varepsilon = (\pi - \varepsilon)(1 - e^{-\Lambda t}) = \kappa_+ t + O(t^{1+\alpha} + t^2)$, and set $g(p) = -p\log p$. The regular parts contribute $O(\Delta p)/t = O(1)$, while $g(\varepsilon + \Delta p) - g(\varepsilon)$ splits cleanly:
+(i) for $0 < \alpha < 1$, $\Delta p = o(\varepsilon)$ and Taylor expansion gives $(-\log\varepsilon - 1)\Delta p + O((\Delta p)^2/\varepsilon) = \alpha \kappa_+ t\log(1/t) + O(t)$;
+(ii) for $\alpha = 1$, $g((1+\kappa_+)t) - g(t) = \kappa_+ t\log(1/t) + O(t)$;
+(iii) for $\alpha > 1$, $\varepsilon = t^\alpha \ll \Delta p$ and $t^\alpha\log(1/t) = o(t)$, so $g(\varepsilon + \Delta p) - g(\varepsilon) = \kappa_+ t\log(1/t) + O(t)$.
+Dividing by $t$ proves \eqref{eq:faithful-sat} (illustrated in Figure~\ref{fig:soft-sat}(b)).
+\end{proof}
+
+\begin{corollary}[Faithful physical ambient state and conditional boundary]\label{cor:faithful-conditional}
+Let $\omega$ be a faithful normal vacuum or KMS restriction on a local von Neumann algebra $\cM$, and let $P \in \cM$ be a nontrivial projection satisfying Murray--von Neumann equivalence $P \sim Q = 1 - P$ (which holds automatically for every nontrivial projection in a $\sigma$-finite type~III local factor). Then the filtered preparation $\omega_P(x) = \omega(PxP)/\omega(P)$ is normal with support $P$ (hence nonfaithful on $\cM$), while $\omega_{P,\varepsilon} = (1-\varepsilon)\omega_P + \varepsilon \chi_Q$ is faithful for every $\varepsilon > 0$ and corner-faithful $\chi_Q$ on $Q\cM Q$. Choosing a partial isometry $V \in \cM$ with $V^*V = P, VV^* = Q$ and setting $\chi_Q(x) = \omega_P(V^* x V)$ implements Theorem~\ref{thm:faithful-saturation} inside the folium of $\omega$. The $\varepsilon = 0$ conditional target remains nonfaithful, and the success probability and work cost of filtering remain separate ledger inputs.
+\end{corollary}
+
+% ============================================================================
+\section{Uniform regulator families and the split-regulated AQFT interface}
+% ============================================================================
+
+For each regulator label $n$, let $(\rho_n, H_n, \cL_n)$ be a finite-dimensional maintenance datum with $P_n = \supp\rho_n$, $a_n = \Tr[(1-P_n)\cL_n(\rho_n)]$, and exact-refresh power $\Pi_n(t) = [F_n(\rho_n) - F_n(e^{t\cL_n}\rho_n)]/t$.
+
+\begin{hypothesis}[Uniform boundary expansion]\label{hyp:uniform}
+There exist $t_0 > 0$, a bounded real sequence $(c_n)$, and a function $r(t) \downarrow 0$ as $t \downarrow 0$ such that $|\Pi_n(t) - k_B T a_n \log(1/t) - c_n| \le r(t)$ for all $n$ and all $0 < t < t_0$.
+\end{hypothesis}
+
+\begin{theorem}[Joint regulator--refresh criterion]\label{thm:joint-limit}
+Under Hypothesis~\ref{hyp:uniform}, if $t_n \downarrow 0$, then $\Pi_n(t_n) = k_B T a_n \log(1/t_n) + O(1)$. Hence $\Pi_n(t_n) \to \infty$ iff $a_n\log(1/t_n) \to \infty$; the singular term vanishes iff $a_n\log(1/t_n) \to 0$; and if $a_n\log(1/t_n) \to \lambda \in (0,\infty)$, the singular contribution converges to $k_B T \lambda$ while convergence of $\Pi_n(t_n)$ additionally requires convergence of $c_n$. In particular, if $a_n = e^{-\alpha n + o(n)}$ and $\log(1/t_n) = e^{\gamma n + o(n)}$ ($\alpha > 0$, $\gamma \ge 0$), the singular term scales as $k_B T \exp[-(\alpha - \gamma)n + o(n)]$.
+\end{theorem}
+
+\begin{proof}
+Evaluate Hypothesis~\ref{hyp:uniform} at $t = t_n$; boundedness of $(c_n)$ and $r(t_n) \to 0$ yield all claims. (Note that this refresh-exponent subtraction is distinct from fixed-latency exponent transmutation in dual-rail SSH models \cite{eriksson2026ssh,eriksson2026filledssh}.)
+\end{proof}
+
+For local inclusions $\cO_{1,n} \Subset \cO_{2,n}$ in a Haag--Kastler net, the split property \cite{doplicher1984standard,fewster2016split,longo2021vonneumann} gives an intermediate type~$\mathrm{I}_\infty$ factor $\cA(\cO_{1,n}) \subset \cN_n \subset \cA(\cO_{2,n})$. Because $\cN_n \simeq \cB(\cK_n)$ is infinite-dimensional, importing \eqref{eq:fd-singularity} requires declaring a \emph{split-corner maintenance datum}: $(\cO_{1,n} \Subset \cO_{2,n}, \cN_n)$, a finite-rank projection $e_n \in \cN_n$ defining the matrix corner $\cC_n = e_n \cN_n e_n$, target/dynamical data $(\rho_n, P_n, H_n, \cL_n)$ on $\cC_n$, and a thermodynamic ledger.
+
+\begin{theorem}[Conditional split-regulated survival interface]\label{thm:split-survival}
+If a sequence of split-corner data satisfies Hypothesis~\ref{hyp:uniform} and $t_n \downarrow 0$, its diagonal rank-boundary power is governed by $\Lambda_n = a_n \log(1/t_n)$ with $a_n = \Tr_{\cC_n}[(e_n - P_n)\cL_n(\rho_n)]$, and Theorem~\ref{thm:joint-limit} applies. No conclusion about $\Lambda_n$ follows from the split property, finite split entropy, or static recoverability \cite{eriksson2026split} alone; in particular, for a faithful continuum target $\varphi$, Proposition~\ref{prop:intrinsic-leakage} forces $a_\Phi(\varphi) = 0$, so any nonzero corner limit is not established as an intrinsic support singularity of $\varphi$ without an additional bridge theorem.
+\end{theorem}
+
+\begin{remark}[Operational scope and audit falsifiers]
+Theorem~\ref{thm:split-survival} and Hypothesis~\ref{hyp:uniform} serve as an audit interface rather than an unconditional continuum survival claim: pointwise $O_n(1)$ bounds fail under growing regular terms; norm convergence of regulated states does not control $a_n$ if supports or generators vary; type~$\mathrm{I}_\infty$ factors are not finite-dimensional; full support does not by itself guarantee modular differentiability (cf.\ spectral-gap theory for faithful QMS \cite{wirth2026kms}); static CMI recoverability \cite{eriksson2026split} does not fix dynamical GKLS leakage; and the fresh-cell ledger is not automatically the minimum work of an arbitrary autonomous controller.
+\end{remark}
+
+% ============================================================================
+\section{Formal verification, zero-float audit, and numerical diagnostics}\label{sec:verification}
+% ============================================================================
+
+Every proof in Sections~2--8 is analytic. To eliminate sign, parity, convention, and algebraic-envelope errors, Version~2 pairs the manuscript with a three-layer reproducible verification artifact archived at \url{https://github.com/lluiseriksson/faithfulness-rapid-maintenance-singularity-v2} (tag \texttt{v1.0.0}, MIT license):
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization} (\texttt{lean/FaithfulnessMaintenance.lean} and \texttt{lean/AuditAxioms.lean}).
+Compiled with \texttt{lean -DwarningAsError=true} with zero external imports, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and zero custom axioms across \textbf{36 audited declarations} (each depending only on \texttt{\{\}} or standard Lean kernel axioms \texttt{[propext, Quot.sound]}). Specifically, the formalization machine-checks:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Cuntz-corner relations $P+Q=1, P^2=P, Q^2=Q, PQ=QP=0, V^2=0, V^*V=P, VV^*=Q$ and commutant fixing $\cL(x) = 0$ (Theorem~\ref{thm:typeIII-exact});
+\item Concrete $4\times 4$ two-mode CAR algebra confirming $r = (P-Q)c \in R_a$ is odd, untwisted $2\cL_D(c)_{01} = -4\Gamma_+ \neq 0$, parity-twisted $\cL_D^{\gr}(c) = 0$ identically, $\cL_D^{\gr}(X) = \cL_D(X)$ on all even $X$, and Klein decoupling $U_K c U_K = 1 \otimes \sigma_-$ (Lemma~\ref{lem:klein-cb}, Theorem~\ref{thm:autonomous-bath});
+\item Signed-Dirac vs.\ positive-energy spectral weight gap and factor-of-2 overcount (Remark~\ref{rem:hR-vs-DR});
+\item Abstract associative-algebra M\o ller inverse $(1+G_0 R)(1-G_\lambda R)=1$ and exact $O(\lambda^2)$ forward ($+S_0 R_1 S_0 R_2$) vs.\ backward ($+S_0 R_2 S_0 R_1$) causal scattering cross terms (Theorem~\ref{thm:covariant-scattering});
+\item Exact polynomial envelopes $1+3x+2x^2=(1+x)(1+2x)$, $5(1+x)+4(1+3x+2x^2)\le 9(1+x)^2$, and $5+4(1+2x)\le 9(1+x)$ for $x \ge 0$ (Theorems~\ref{thm:volterra-bound} and~\ref{thm:feshbach-bridge}), saturation $\min(a,1)$ bounds (Theorem~\ref{thm:faithful-saturation}), and the Zeno double-commutator identity $-\Psi_0([V,[V,Q]]) = 2\Psi_0(VQV)$ (Proposition~\ref{prop:zeno}).
+\end{itemize}
+
+\item \textbf{AST-audited zero-float exact SymPy suite} (\texttt{python/verify\_zero\_float.py} and \texttt{tests/test\_verify\_zero\_float.py}).
+Passes \texttt{pytest -W error} (6/6 tests) with an automated AST check verifying zero floating-point literals, zero \texttt{float()} calls, and zero numerical-library imports. Symbolically verifies: (a)~Theorem~\ref{thm:typeIII-exact} exact $2\times 2$ orbit and invariance; (b)~exact 3-mode $8\times 8$ Jordan--Wigner CAR algebra proving $[c, V] = 0$ while $\{r, V\} = 0$ for $r = (P-Q)c \in R_a$, plus the Klein unitary intertwining identity $U_K (\Phi \hotimes \id)(X) U_K = (\Phi \otimes \id)(U_K X U_K)$ across all 16 basis elements of $M_4$ for arbitrary symbolic $(v, \bar{v}, z)$; (c)~exact $4\times 4$ Dirac projector algebra $D_R(p) = E_p \Pi_+ - E_p \Pi_-$, antipodal $50/50$ split $\Pi_+(\sigma) + \Pi_+(-\sigma) = I_4$, and complex Lamb-shift cancellation in \eqref{eq:volterra-z} (confirming that the unconjugated v1 formula fails whenever $\Delta \neq 0$); (d)~exact nonperturbative $4\times 4$ discrete causal-chain M\o ller scattering confirming $s^{\mathrm{fwd}}_{1+2} = s^{\mathrm{fwd}}_1 s^{\mathrm{fwd}}_2$, $s^{\mathrm{bwd}}_{1+2} = s^{\mathrm{bwd}}_2 s^{\mathrm{bwd}}_1$, and $s^{\mathrm{bwd}}_{1+2} \neq s^{\mathrm{bwd}}_1 s^{\mathrm{bwd}}_2$; and (e)~Theorem~\ref{thm:soft-boundary} exact symbolic entropy-slope trace identity.
+
+\item \textbf{Separated numerical diagnostics and vector figures} (\texttt{python/make\_figures.py} and \texttt{data/diagnostic\_report.json}).
+Strictly separated from the zero-float verifier (seed \texttt{20261206}), generates Figures~\ref{fig:soft-sat} and~\ref{fig:dirac-volterra} and checks: (a)~soft-boundary plateaux at $t = 10^{-9}$ within relative error $2.6\times 10^{-3}$ ($\varepsilon = 10^{-8}$) down to $3.2\times 10^{-8}$ ($\varepsilon = 10^{-2}$); (b)~compact massless Dirac datum \eqref{eq:gR} at $\Omega = 1, R = 1/2$: $\hat{b}_R(\Omega) = 0.05437047915 > 0$, sinc lower bound $\sin(1/2)/(1/2) = 0.9588510772$, on-shell density $J_{g_R}(\Omega) = 9.379\times 10^{-12} > 0$, and exact factor-of-2 discrepancy under $h_R$; (c)~exact 2D complex ODE embedding for an exponential kernel with nonzero Lamb shift ($\Gamma = 1.2435$, $\Delta = -0.3627$, $\lambda = 0.05$): the exact cb proxy $5|v_\lambda - v_D| + 2|z_\lambda - z_D|$ stays strictly below the Theorem~\ref{thm:volterra-bound} bound $9\lambda^2 M_1(1 + M_0\tau)^2$ across $[0, 3]$ (peak ratio $0.3704$); and (d)~short-time Zeno quadratic scaling $z_\lambda(\lambda^2 t)/(\lambda^2 C_<(0) t^2) = 0.999980$.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_dirac_kernel_and_volterra.pdf}
+\caption{\textbf{(a)} Explicit compact massless Dirac form factor $g_R$ (Definition~\ref{def:gR}, Lemma~\ref{lem:araki-wyss}, $\Omega = 1, R = 1/2$): exact signed-Dirac spectral density $J_{g_R}(\omega) = c_R \omega^{10}|\hat{b}_R(\omega)|^2$ exhibiting the $\omega^{10}$ threshold law and strict on-shell positivity $J_{g_R}(\Omega) > 0$, contrasted with the erroneous positive-energy $h_R$ curve that overcounts by an exact factor of $2$. \textbf{(b)} Exact complex-Lamb-shift Volterra dynamics ($\Gamma = 1.2435, \Delta = -0.3627, \lambda = 0.05$) verifying that $5|v_\lambda - v_D| + 2|z_\lambda - z_D|$ obeys the tightened Theorem~\ref{thm:volterra-bound} envelope $9\lambda^2 M_1(1 + M_0\tau)^2$ uniformly on $[0, 3]$.}
+\label{fig:dirac-volterra}
+\end{figure}
+
+% ============================================================================
+\section{Discussion and novelty boundary}
+% ============================================================================
+
+The central conclusion is now algebraic, graded-CAR microscopic, concrete all-time, background covariant, and formally audited. On every $\sigma$-finite properly infinite factor, Theorem~\ref{thm:typeIII-exact} realizes the exact $k_B T \kappa_+ \log(1/t) + O(1)$ Araki-relative-entropy singularity without traces or split regulators. In the relativistic charged Dirac field, the same QMS arises both from localized thermal probe collisions on $\cA(\cO)$ (Theorem~\ref{thm:collision}) and from one autonomous Dirac KMS reservoir on the full graded field algebra $\cF(\cO) \simeq N_a \hotimes R_a^{\gr}$ via the parity-twisted GKLS generator $\cL_D^{\gr}$ (Theorem~\ref{thm:autonomous-bath}), with exact Klein cb-isometry (Lemma~\ref{lem:klein-cb}), nonasymptotic signed-Dirac Volterra control with universal constant $9$ (Theorem~\ref{thm:volterra-bound}), unconditional $O(|\lambda|)$ all-time control for the explicit compact datum $g_R$ (Theorem~\ref{thm:concrete-all-time}), conditional $O(\lambda^2)$ refinement (Theorem~\ref{thm:quad-all-time}), and an unbounded-bath fixed-coupling Zeno obstruction (Proposition~\ref{prop:zeno}). On curved globally hyperbolic spin spacetimes, past-to-future relative Cauchy scattering obeys exact causal factorization (Theorem~\ref{thm:covariant-scattering}), while strict locality forbids exact one-particle rank one (Proposition~\ref{prop:locality-obstruction}) and introduces the linear-$|\lambda|$ Feshbach correction of Theorem~\ref{thm:feshbach-bridge}. Finally, Proposition~\ref{prop:faithful-nogo} rules out the rank-boundary mechanism at any fixed faithful vacuum or KMS state, whereas Theorems~\ref{thm:soft-boundary} and~\ref{thm:faithful-saturation} and Corollary~\ref{cor:faithful-conditional} identify the exact state-space cutoff, the faithful vanishing-floor saturation exponent $\min\{\alpha,1\}$, and the conditional physical-folium corridor.
+
+The remaining boundaries are explicitly delimited: the concrete all-time bound applies to the selected-mode CAR model \eqref{eq:gR} (polynomially decaying nonanalytic profiles may yield weaker coupling powers \cite{merkli2022dynamics2}); the $O(\lambda^2)$ all-time upgrade (Theorem~\ref{thm:quad-all-time}), the stationary Feshbach bridge (Theorem~\ref{thm:feshbach-bridge}), and split-corner survival (Theorem~\ref{thm:split-survival}) remain explicitly conditional on their stated analytic hypotheses; and background covariance does not select a compact coupling $\kappa$, static potential, or filtering apparatus from the spacetime metric alone.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,1213 @@
+--- Page 1 ---
+Faithfulness, Not Algebra Type, Controls the
+Rapid-Maintenance Singularity
+Graded-CAR Dirac Realizations, Exact Covariant Scattering, Faithful-Family
+Saturation, and Formal Verification
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+6 December 2026 (Version 2)
+Abstract
+We determine when rapid exact maintenance of a rank-deficient quantum target pro-
+duces logarithmically divergent free-energy restoration power in algebraic quantum field
+theory (AQFT). First, on every σ-finite properly infinite factor we construct an explicit
+bounded commutant-fixing quantum Markov semigroup (QMS), a nonfaithful normal tar-
+get, and a faithful invariant reference state for which Araki relative entropy reduces ex-
+actly via bidirectional completely positive data processing to a binary divergence, giving
+kBTt−1[D(φ0∥ηr) −D(φt∥ηr)] = kBTκ+ log(1/t) + O(1) with no trace or split regulator.
+Second, we derive this QMS on the local gauge-invariant observable algebra A(O) from
+localized thermal fermionic probe collisions and then from a single autonomous finite-
+bandwidth relativistic Dirac KMS reservoir with fixed smooth coupling. On the full graded
+field algebra F(O) ≃Na ˆ⊗Rgr a , we prove that the true spectator is the graded commutant
+Rgr a (not the ungraded commutant Ra), derive the parity-twisted GKLS Davies gener-
+ator Lgr D (which restricts to the untwisted generator on A(O)), and establish the exact
+Klein-unitary complete-isometry identity ∥Φ ˆ⊗ idRgr a ∥cb = ∥Φ∥cb. Third, using the full
+signed one-particle Dirac Hamiltonian DR and exact conjugate-paired Volterra memory
+equations, we prove a nonasymptotic finite-coupling Davies bound with explicit constant
+9λ2M1(1+M0T )2 on finite van Hove windows, discharge the all-time O(|λ|) approximation
+for a displayed compact massless Dirac form factor gR (with JgR (ω) = cRω10|ˆbR(ω)|2 and
+JgR (Ω) > 0), isolate the sharper O(λ2) refinement under reduced-resonance hypotheses,
+and prove an unbounded-bath interaction-picture Zeno obstruction (O(t2) leakage at fixed
+λ). Fourth, weconstructabackground-covarianttwo-Dirac-fieldcompletionongloballyhy-
+perbolic spin spacetimes via past-to-future relative Cauchy scattering sλ,κ = (r− λ,κ)−1r+ λ,κ
+with exact causal factorization, prove an exact infinite-rank locality obstruction, and quan-
+tify complementary-mode deviations by stationary Feshbach reduction. Finally, we prove
+the finite-dimensional soft-support cutoff law kBTa log(1/ε)+O(1), the sharp faithful-state
+no-go, faithful vanishing-floor saturation kBTκ+ min{α, 1} log(1/t) + O(1), uniform reg-
+ulator criteria, and the split-corner interface. Core algebraic, graded-CAR, signed-Dirac,
+causal-factorization, Zeno, and polynomial-envelope certificates are machine-checked in
+standalone zero-Mathlib Lean 4.36.0 (36 audited declarations, zero sorry, zero custom
+axioms) and an AST-audited zero-float SymPy test suite archived at https://github.c
+om/lluiseriksson/faithfulness-rapid-maintenance-singularity-v2 (tag v1.0.0).
+Keywords. algebraic quantum field theory; type III factors; graded CAR algebras; quan-
+tum Markov semigroups; Araki relative entropy; support leakage; Davies weak-coupling limit;
+locally covariant Dirac fields; Lean 4 formalization.
+Canonical Record and Code. Version 2 of AIRR record ARR-2026-6EVZ1F28PK8YDR6X
+(https://airr.science/papers/ARR-2026-6EVZ1F28PK8YDR6X/). Companion Lean 4.36.0
+1
+AIRR.SCIENCE  ·  ARR-2026-6EVZ1F28PK8YDR6X v2  [Mathematical Physics]  6 Dec 2026
+
+--- Page 2 ---
+proofs, AST-audited zero-float SymPy tests, and diagnostic figure scripts are publicly archived
+under the MIT license at https://github.com/lluiseriksson/faithfulness-rapid-mai
+ntenance-singularity-v2 (tag v1.0.0).
+1 The problem, result map, and summary of v2 revisions
+Let ρ be a finite-dimensional target state, P = supp ρ, Q = 1 −P, and let Tt = etL be an
+uncontrolled positive trace-preserving semigroup. The outward support-leakage coefficient is
+aL(ρ) = Tr[QL(ρ)]. (1)
+For aL(ρ) > 0, the support-extending entropy perturbation gives [1, 2]
+F (ρ) −F (Ttρ) = kBTaL(ρ) t log(1/t) + O(t), t↓ 0, (2)
+where F (σ) = Tr(Hσ) −kBTS(σ). Under the fresh-target-cell ledger of [2], division by t
+converts (2) into logarithmically divergent rapid exact-refresh power.
+The AQFT problem is not a routine replacement of matrices by operators. In a local
+type III algebra there is no canonical trace or density matrix, and hence no unregularized
+local von Neumann entropy. A split inclusion supplies an intermediate type I∞ factor, but the
+intermediate factor, a finite corner inside it, a target support, and the induced dynamics are
+additional data. Moreover, standard local vacuum and thermal KMS restrictions are normally
+faithful under the Reeh–Schlieder and KMS hypotheses; their support is the identity, leaving
+no complement on which (1) can act.
+This paper separates four assertions that are routinely conflated:
+1. Algebraic leakage: population can leave the support of a nonfaithful normal state on any
+von Neumann algebra, including a type III factor (Proposition 2.1).
+2. Entropic singularity: converting leakage into t log(1/t) requires an entropy or relative-
+free-energy functional and domain control (Theorem 3.1).
+3. Microscopic and covariant realizability: implementing the dissipator locally from relativis-
+ticfieldsrequiresdistinguishinggradedspectators, signedDiracgenerators, finite-coupling
+Volterra memory, Zeno short-time scaling, and infinite-rank local bundle couplings (The-
+orems 4.1, 5.3, 6.3, 6.7, 7.1, 7.4, and Propositions 6.10 and 7.2).
+4. State-space and regulator survival: fixed faithful states obey an exact no-go (Proposi-
+tion 3.3), while softened targets, faithful vanishing-floor families, and uniform split-corner
+sequences obey sharp logarithmic saturation and scaling laws (Theorems 8.1, 8.3, 9.2,
+and 9.3).
+Remark 1.1 (Summary of v2 technical corrections and additions). Relative to Version 1, Ver-
+sion 2 corrects three concrete mathematical errors identified in audit and closes six secondary
+technical gaps:
+1. Graded vs. ungraded commutant on F(O) (Sections 5–6): Version 1 mistakenly identified
+the ordinary commutant Ra = N′ a∩F(O) as a spectator on F(O) and used the untwisted
+generator LD on odd field elements, where it fails by O(1) on c∈Rgr a . Version 2 replaces
+(24) by the exact graded tensor factorization F(O) ≃ Na ˆ⊗ Rgr a , derives the parity-
+twisted GKLS generator Lgr D (Theorem 5.3), proves that Lgr D fixes Rgr a pointwise and
+agrees with LD on A(O), and proves the exact Klein-unitary complete-isometry identity
+∥Φ ˆ⊗ idRgr a ∥cb = ∥Φ∥cb (Lemma 5.1).
+2
+
+--- Page 3 ---
+2. Full signed Dirac Hamiltonian DR and Volterra complex conjugation (Section 6): Ver-
+sion 1 specified the positive-energy Hamiltonian hR = |DR| in the Volterra kernel K(s),
+which doubles 2 Re κ on balanced compact data gR because Π−gR ̸= 0, and omitted the
+complex conjugate in the thermal injection equation. Version 2 uses the full signed Dirac
+operator DR = EpΠ+ −EpΠ−, restores the exact conjugate in (46) (necessary when-
+ever the Lamb shift ∆ ̸= 0), invokes the strong Huygens principle plus three-fold radial
+integration by parts for M0,M1 < ∞ at mR = 0, and sharpens the universal cb-norm
+constant from 16 to 9 in Theorems 6.3 and 7.4.
+3. Past-to-future causal factorization order (Section 7): Version 1 defined sλ,κ = (r+ λ,κ)−1r− λ,κ
+(future-to-past) while stating the forward factorization order sλ,κ1 sλ,κ2 . Version 2 adopts
+the standard Fewster–Verch past-to-future map sλ,κ = (r− λ,κ)−1r+ λ,κ, proves sλ,κ1+κ2 =
+sλ,κ1 sλ,κ2 for K1 later than K2 (with explicit O(λ2) cross-term check), and records the
+exact reverse order for s−1 λ,κ.
+4. Unbounded-bath Zeno obstruction, Remark 4.3, Theorem 7.4, Corollary 8.4, and formal
+verification: Proposition 6.10 is now proved in the general C∗/von Neumann interaction
+picture for arbitrary unbounded HR and bounded V; Remark 4.3 notes causal light-cone
+spreading of free Dirac modes; Theorem 7.4 tracks the e±iΩs phase explicitly; Corol-
+lary 8.4 states Murray–von Neumann equivalence P ∼Q; and Section 10 documents the
+standalone Lean 4.36.0 and AST-audited zero-float SymPy verification suites.
+2 Support leakage is an algebraic notion
+We first remove traces and density matrices from the definition of outward support leakage.
+Proposition 2.1 (Intrinsic support-leakage derivative). Let M be a von Neumann algebra,
+(Φt)t≥0 a normal unital positive semigroup on M, and φ a normal state. Write p = s(φ) for
+its support projection and q = 1 −p. If the right derivative exists, define
+aΦ(φ) = lim t↓0
+(Φt,∗φ)(q)
+t , (3)
+where Φt,∗φ = φ◦ Φt. Then aΦ(φ) ≥ 0. If φ is faithful, then p = 1 and aΦ(φ) = 0 identically.
+Proof. Normal positivity gives (Φt,∗φ)(q) ≥ 0 for all t≥ 0, while the definition of the support
+projection gives φ(q) = 0. A right derivative at a minimum is nonnegative. If φ is faithful,
+then p = 1 and q = 0, so (Φt,∗φ)(q) = 0 for all t≥ 0.
+Remark 2.2 (Type III is not the deciding property). A type III factor possesses abundant
+proper projections and nonfaithful normal states, so Proposition 2.1 permits aΦ(φ) > 0 on a
+type III factor. Conversely, any faithful density matrix on a finite-dimensional type Id algebra
+has p = 1 and aΦ(φ) = 0. The operative dichotomy is target faithfulness versus a proper
+support boundary, not type I versus type III.
+Remark 2.3 (What Proposition 2.1 does not prove). Equation (3) is representation indepen-
+dent, but it is solely a mass-flux derivative. It does not define a local von Neumann entropy on
+a type III factor and does not automatically yield a t log(1/t) term for Araki relative entropy,
+which requires support and modular-domain hypotheses for the chosen pair of normal states
+[3, 4].
+In finite dimension, if the predual generator exists in norm, (3) reduces to (1). If L is in
+GKLS form [5, 6],
+L(ρ) = −i[K,ρ] +
+∑
+j
+γj
+(
+LjρL† j − 1 2 {L† jLj,ρ} ) , (4)
+3
+
+--- Page 4 ---
+then the Hamiltonian and anticommutator terms have vanishing Q-trace, leaving the positive
+no-cancellation sum [2, 7]
+aL(ρ) =
+∑
+j
+γj∥QLj
+√ρ∥2 2. (5)
+3 An exact regulator-free theorem on a type III local algebra
+We now establish the modular relative-entropy singularity exactly on any σ-finite properly
+infinite factor, with no trace, density matrix, split factor, finite corner, or limiting procedure.
+Theorem 3.1 (Exact type III relative-entropy maintenance singularity). Let M be a σ-finite
+properly infinite von Neumann factor. Fix rates κ+,κ−> 0, put Λ = κ+ + κ−, and define
+r = κ−
+Λ , 1 −r = κ+ Λ . (6)
+Then there exist orthogonal normal states φ0,φ1, a faithful normal state ηr = rφ0 + (1 −r)φ1,
+and a bounded normal quantum Markov semigroup (Φt)t≥0 on M such that:
+(i) ηr ◦ Φt = ηr for every t≥ 0;
+(ii) starting from φ0, the predual orbit is exactly
+φt = Φt,∗φ0 = (1 −pt)φ0 + ptφ1, pt = (1 −r)(1 −e−Λt); (7)
+(iii) the intrinsic leakage coefficient is aΦ(φ0) = κ+;
+(iv) for Araki relative entropy [3],
+D(φt∥ηr) = (1 −pt) log 1 −pt r + pt log pt 1 −r; (8)
+(v) the relative-free-energy restoration ledger obeys
+Πrel(t) := kBT t [ D(φ0∥ηr) −D(φt∥ηr) ]
+= kBT t [ h2(pt) + pt log 1 −r r ] = kBTκ+ log(1/t) + O(1), (9)
+where h2(p) = −p log p− (1 −p) log(1 −p);
+(vi) the instantaneous entropy-production rate is exact:
+−d dtD(φt∥ηr) = p′ t log (1 −pt)(1 −r) ptr = κ+ log(1/t) + O(1). (10)
+If M = A(O) is a properly infinite local algebra in a Haag–Kastler net, the semigroup is
+implemented by coefficients in A(O), and its extension by the same bounded generator to the
+ambient algebra fixes A(O)′—and hence every spacelike separated local algebra—pointwise.
+Proof. Proper infiniteness yields Cuntz isometries s0,s1 ∈M satisfying s∗ isj = δij1 and s0s∗ 0 +
+s1s∗ 1 = 1. Set P = s0s∗ 0, Q = s1s∗ 1, and V = s1s∗ 0; then P + Q = 1, P 2 = P, Q2 = Q, PQ =
+QP = 0, V∗V = P, VV∗ = Q, and V 2 = 0 (machine-checked in Lean 4.36.0; Section 10).
+Sigma-finiteness supplies a faithful normal state ϕ on the corner PMP. Define
+φ0(x) = ϕ(PxP ), φ1(x) = ϕ(V∗xV ), (11)
+4
+
+--- Page 5 ---
+whose support projections are P and Q, respectively.
+Consider the bounded Heisenberg Lindblad generator
+L(x) = κ+
+(
+V∗xV − 1 2 {P,x} ) + κ− ( VxV∗− 1 2 {Q,x} ) , (12)
+with noise operators √κ+V and √κ−V∗, generating a norm-continuous normal UCP semi-
+group (Φt)t≥0. Direct evaluation using V 2 = 0, V∗V = P, and VV∗ = Q yields
+L∗φ0 = κ+(φ1 −φ0), L∗φ1 = κ−(φ0 −φ1). (13)
+Hence the affine segment joining φ0 and φ1 is invariant, integrating (13) yields (7), (6) yields
+L∗ηr = 0, and φt(Q) = pt = κ+t + O(t2) gives aΦ(φ0) = κ+. Moreover, ηr is faithful: if x≥ 0
+satisfies ηr(x) = 0, then ϕ(PxP ) = 0 and ϕ(V∗xV ) = 0, so faithfulness of ϕ on PMP gives
+PxP = 0 and QxQ = V (V∗xV )V∗ = 0; positivity of x then forces PxQ = QxP = 0 and
+x = 0.
+For the modular identity (8), let θp = (1 −p,p) and θr = (r, 1 −r) be classical states on
+C2, and define normal UCP maps
+E : M→ C2, E(x) = (φ0(x),φ1(x)), ι : C2 →M, ι(a,b) = aP + bQ.
+For ωp = (1 −p)φ0 + pφ1, one checks θp ◦E = ωp, ωp ◦ι = θp, θr ◦E = ηr, and ηr ◦ι = θr.
+Data processing for Araki relative entropy [3, 8] applied once to E and once to ι yields
+D(ωp∥ηr) ≤ D(θp∥θr) and D(θp∥θr) ≤ D(ωp∥ηr), proving (8). Since D(φ0∥ηr) = − log r,
+elementary algebra gives (9), and differentiating (8) gives (10). Finally, if V ∈A(O), every
+x∈A(O)′ commutes with V,V∗,P,Q, so (12) yields L(x) = 0; the operation is therefore local
+in the commutant-fixing sense of [9].
+Corollary 3.2 (Sharp faithfulness dichotomy). On every σ-finite properly infinite factor,
+every leakage value a > 0 and reference bias r ∈ (0, 1) are realized by Theorem 3.1 with
+κ+ = a and κ− = ar/(1 −r). Conversely, Proposition 2.1 forces aΦ(φ) = 0 for every faithful
+normal target and every positive semigroup.
+Proposition 3.3 (Sharp faithful-state no-go). Let φ be a fixed faithful normal state on a von
+Neumann algebra and let (Φt)t≥0 be any normal unital positive semigroup. Then the outward
+support-leakage coefficient aΦ(φ) is identically zero. In finite dimension with bounded generator
+L, the free-energy derivative at t = 0 is finite. Consequently, no fixed faithful vacuum or KMS
+restriction can exhibit the rank-boundary t log(1/t) mechanism.
+Proof. Faithfulness means s(φ) = 1, so q = 0 in (3). In finite dimension, log ρ is bounded
+for every faithful density matrix ρ, so d dtS(etLρ) ⏐⏐⏐ t=0 = − Tr[L(ρ) log ρ] is finite. A type III modular entropy derivative may fail to exist for separate unbounded-operator domain reasons,
+but such a failure is distinct from outward support leakage.
+Remark 3.4 (Scope of the invariant reference and existence). In Theorem 3.1, invariance of
+ηr makes monotonicity of D(·∥ηr) automatic (cf. [10]). Equation (9) prices restoration by
+the relative free-energy resource kBTD(·∥ηr); equating this resource difference to minimum
+laboratory work additionally requires a specified reversible protocol. Theorem 3.1 is an exis-
+tence theorem proving that type III presents no modular or causal obstruction once a proper
+support boundary and compatible local operation are specified.
+5
+
+--- Page 6 ---
+4 Microscopic derivation from a relativistic fermionic probe
+stream
+We next realize the two jumps of Theorem 3.1 using a compactly localized free charged Dirac
+field coupled by unitary collisions to thermal fermionic probes [11, 12, 13, 14].
+Let O be a diamond in a four-dimensional globally hyperbolic spin spacetime, and consider
+the free charged Dirac field in a pure gauge-invariant quasi-free Hadamard representation.
+Write F(O) for the local field algebra (graded by fermion parity θ) and A(O) = F(O)0 for its
+even, gauge-invariant observable subalgebra. Choose a nonzero spinor test-function class [f]
+compactly supported in O and normalized in the positive CAR inner product. The smeared
+field
+a = ψ(f) ∈F(O) (14)
+is bounded, odd (θ(a) = −a), and obeys the canonical anticommutation relations
+a2 = 0, aa∗ + a∗a = 1. (15)
+Hence P = aa∗ and Q = a∗a are complementary projections in A(O), intertwined by a∗.
+Each fresh probe is a single CAR mode b with Hamiltonian HB = Ωb∗b (Ω > 0) and even
+Gibbs state
+τβ(b∗b) = ¯n = 1 1 + eβΩ , τβ(b) = 0. (16)
+Inside the graded tensor product F(O) ˆ⊗ CAR(C) (writing a ≡ a ˆ⊗ 1 and b ≡ 1 ˆ⊗b, which
+anticommute: {a,b} = {a,b∗} = 0), introduce the gauge-neutral, parity-even, self-adjoint
+exchange Hamiltonian
+h = a∗b + b∗a = a∗ ˆ⊗b−a ˆ⊗b∗ = h∗. (17)
+For a collision of duration δ > 0, set Uδ = e−ig
+√
+δh and define the reduced Heisenberg channel
+on A(O) by
+Tδ(x) = (id ˆ⊗τβ) [ U∗ δ (x ˆ⊗ 1)Uδ ] . (18)
+Theorem 4.1 (Dirac–CAR collision-limit realization). The maps Tδ are normal, unital, com-
+pletely positive, and gauge preserving on A(O). In completely bounded norm on A(O),
+Tδ = id + δLβ,g + O(δ2), δ↓ 0, (19)
+where
+Lβ,g(x) = κ+
+(
+axa∗− 1 2 {P,x} ) + κ− ( a∗xa− 1 2 {Q,x} ) , κ+ = g2¯n, κ− = g2(1 − ¯n). (20)
+For every finite T > 0,
+sup
+0≤t≤T
+‖‖Tn t/n −etLβ,g ‖‖ cb = OT (n−1), (21)
+with thermal detailed balance κ+/κ− = e−βΩ. Every Tδ and the limiting QMS fix pointwise
+every even observable localized spacelike to O.
+Proof. Because τβ is an even state on the probe CAR algebra, id ˆ⊗τβ is a normal UCP map
+(implemented by the usual partial expectation in a Klein Hilbert-space representation). Gauge
+neutrality of h and gauge invariance of τβ preserve A(O). Put θδ = g
+√
+δ and X = x ˆ⊗ 1 for
+x∈A(O). Expanding U∗ δXUδ = X + iθδ[h,X] − 1 2 θ2 δ[h, [h,X]] + O(θ3 δ), every odd power of h
+carries odd probe parity and vanishes under τβ, leaving an O(θ4 δ) = O(δ2) remainder uniformly
+in cb norm on the unit ball of A(O). Since x ∈A(O) is even, it commutes with b and b∗;
+using b2 = 0, bb∗ + b∗b = 1, and τβ(b∗b) = ¯n, one computes
+(id ˆ⊗τβ)(hXh) = (1 − ¯n)a∗xa + ¯naxa∗, (id ˆ⊗τβ)(h2) = (1 − ¯n)Q + ¯nP.
+6
+
+--- Page 7 ---
+Using − 1 2 [h, [h,X]] = hXh− 1 2 {h2,X} yields (19)–(20). Contractivity of Tδ, boundedness of
+Lβ,g, and telescoping comparison with (id + (t/n)Lβ,g)n give (21). If B is an even observable
+spacelike separated from O, graded locality gives [B,a] = [B,a∗] = 0, hence [B,h] = 0, so Uδ,
+Tδ, and etLβ,g fix B pointwise.
+Corollary 4.2 (Microscopic relative-entropy maintenance law). Let ϕ be a faithful normal
+state on PA(O)P, and define φ0(x) = ϕ(PxP ), φ1(x) = ϕ(axa∗), and ηβ = (1 − ¯n)φ0 + ¯nφ1.
+Then ηβ is faithful and invariant under etLβ,g, the orbit from φ0 is φt = (1 −pt)φ0 +ptφ1 with
+pt = ¯n(1 −e−g2t), the Araki relative entropy is (8) with r = 1 − ¯n, and
+kBT
+t
+[
+D(φ0∥ηβ) −D(φt∥ηβ)
+]
+= kBTg2¯n log(1/t) + O(1). (22)
+Proof. The charged partial isometry a∗ implements mutually inverse ∗-isomorphisms between
+PA(O)P and QA(O)Q, so Theorem 3.1 applies verbatim with Λ = g2, r = 1 − ¯n, and
+aΦ(φ0) = g2¯n.
+Remark 4.3 (Relativistic collision geometry and free spreading). Each single-step coupling
+(17) is localized in O. To assemble a causally ordered multi-step protocol across diamonds Oj
+in a timelike laboratory worldtube, one must account for relativistic propagation: free Dirac
+evolution α0 tj(a) spreads an initially compactly supported mode at light speed, so α0 tj(a) does
+not stay inside congruent translated diamonds of fixed spatial radius. A strictly local repeated-
+collision protocol therefore either widens Oj causally to contain the forward propagation region
+J+(O) ∩ Σtj (in the spirit of Fewster–Verch [14]), or holds the selected mode stationary via
+an engineered local Hamiltonian HS = ΩQ as in Section 5. Moreover, the continuous limit
+(21) still idealizes fresh probe resets and a coupling scaling as δ−1/2; both idealizations are
+eliminated in Section 5.
+5 Autonomous derivation from one relativistic Dirac reservoir
+We now replace the reset probe stream by a single continuous relativistic Dirac reservoir with
+fixed smooth coupling in the Davies weak-coupling limit [15, 16, 17]. Crucially, we treat the
+Z2-grading of the full field algebra F(O) explicitly, resolving Material Error 1 of Version 1.
+Work in a stationary Minkowski laboratory with the local mode a = ψ(f) ∈F(O) from
+(14)–(15), and put Na = {a,a∗}′′≃M2(C) with parity operator Za = P−Q = aa∗−a∗a∈Na.
+Define the graded commutant of Na inside F(O) by
+Rgr a := { y = y0 + y1 ∈F(O) : y0 ∈F(O)0, y1 ∈F(O)1,
+[y0,a] = [y0,a∗] = 0, {y1,a} = {y1,a∗} = 0 } , (23)
+where F(O)0 = A(O) and F(O)1 are the even and odd eigenspaces of the fermion parity
+automorphism θ.
+Lemma 5.1 (Graded tensor factorization and Klein cb-isometry). The multiplication map
+u ˆ⊗y↦→uy induces a Z2-graded von Neumann ∗-isomorphism
+F(O) ≃Na ˆ⊗Rgr a , (24)
+whereas the ungraded commutant Ra = N′ a ∩F(O) satisfies (Ra)0 = (Rgr a )0 and (Ra)1 =
+Za(Rgr a )1. Furthermore, for every parity-preserving bounded linear map Φ : Na →Na (meaning
+Φ◦θNa = θNa◦Φ), the graded tensor extension Φ ˆ⊗idRgr a on F(O) satisfies the exact complete-
+isometry identity ‖‖Φ ˆ⊗ idRgr a ‖‖ cb = ∥Φ∥cb. (25)
+7
+
+--- Page 8 ---
+Proof. For any even x∈F(O)0, direct algebra using P = aa∗, Q = a∗a, a2 = 0 verifies that
+y00 = PxP + a∗xa, y11 = QxQ + axa∗∈ (Rgr a )0,
+y01 = a∗xQ−Pxa∗, y10 = axP −Qxa∈ (Rgr a )1,
+and x = Py00 + Qy11 + ay01 + a∗y10. For any odd x∈F(O)1, similarly
+˜y00 = PxP −a∗xa, ˜y11 = QxQ−axa∗∈ (Rgr a )1,
+˜y01 = a∗xQ + Pxa∗, ˜y10 = axP + Qxa∈ (Rgr a )0,
+and x = P ˜y00 + Q˜y11 + a˜y01 + a∗˜y10. Uniqueness follows from projecting onto the four P,Q
+corners and multiplying by a,a∗, establishing (24). Because Za is even and anticommutes
+with a,a∗, multiplying an odd element of Rgr a by Za converts anticommutation with a,a∗ into
+commutation, giving (Ra)1 = Za(Rgr a )1.
+To prove (25), choose a faithful covariant representation of (Rgr a ,θ) on a Hilbert space K
+with grading unitary ΓK (Γ∗ K = ΓK = Γ−1 K , ΓKyΓK = θ(y)). Represent F(O) = Na ˆ⊗Rgr a
+faithfully on C2 ⊗K via π(uˆ⊗ (y0 + y1)) = (u⊗ 1)(1 ⊗y0 + Za⊗y1), and define the self-adjoint
+Klein unitary
+UK := P ⊗ 1 + Q⊗ ΓK∈B(C2 ⊗K), U 2 K = 1. (26)
+Direct computation gives UK(1 ⊗y0 + Za ⊗y1)UK = 1 ⊗ (y0 + y1) for all y ∈ Rgr a , while
+UK(u⊗ 1)UK = u⊗ Γ|u| K for homogeneous u ∈ Na of parity |u| ∈ {0, 1}. Because Φ is
+parity-preserving (|Φ(u)| = |u|), for every homogeneous u∈Na and y∈Rgr a ,
+UK π
+(
+(Φ ˆ⊗ id)(u ˆ⊗y) ) UK = ( Φ(u) ⊗ Γ|u| K ) (1 ⊗y)
+= (Φ ⊗ idB(K))
+(
+u⊗ Γ|u| K y ) = (Φ ⊗ idB(K)) ( UK π(u ˆ⊗y) UK ) .
+Hence AdUK ◦ (Φ ˆ⊗ idRgr a ) ◦ Ad∗ UK = (Φ ⊗ idB(K))|AdUK (π(F(O))). Since AdUK is a spatial ∗-
+isomorphism and Na ⊗ 1 ⊂ AdUK(π(F(O))) on even elements (and u⊗ ΓK on odd elements,
+with ΓK unitary), ∥Φ ˆ⊗ idRgr a ∥cb ≤∥Φ ⊗ idB(K)∥cb = ∥Φ∥cb, while restricting to Na ˆ⊗ 1 gives
+the reverse inequality.
+Give the selected system mode the engineered stationary local Hamiltonian
+HS = ΩQ, αS t (a) = e−iΩta, Ω > 0. (27)
+Let FR be a second free charged Dirac field of mass mR ≥ 0 on Minkowski space, with one-
+particle Cauchy Hilbert space HR = L2(R3; C4) and full signed one-particle Dirac Hamiltonian
+DR = α · (−i∇) + mRβD =
+∫ ⊕
+R3
+(
+EpΠ+(p) −EpΠ−(p)
+)
+d3p, Ep = √ |p|2 + m2 R, (28)
+where Π±(p) = 1 2 ( I4 ± (α ·p + mRβD)/Ep ) are the positive- and negative-energy spectral
+projections. Using the standard CAR convention where f ↦→χ(f) is antilinear, f ↦→χ∗(f) =
+χ(f)∗ is linear, {χ(f1),χ∗(f2)} = ⟨f1,f2⟩HR1 (inner product linear in the second slot), free
+time evolution is βt(χ(f)) = χ(eitDRf), and the gauge-invariant quasi-free β-KMS state ωβ is
+characterized by
+ωβ(χ∗(f2)χ(f1)) = ⟨ f1, (1 + eβDR)−1f2 ⟩ HR , ωβ(χ(f1)χ∗(f2)) = ⟨ f1, (1 + e−βDR)−1f2 ⟩ HR .
+(29)
+Choose smooth compactly supported spinor Cauchy data g∈C∞ c (R3; C4) in a laboratory ball
+BR(0), put B = χ(g) ∈FR, and define the bounded, parity-even, gauge-neutral interaction in
+F(O) ˆ⊗FR:
+V = a∗B + B∗a = a∗ ˆ⊗B−a ˆ⊗B∗ = V∗. (30)
+For each λ∈ R, the derivation δλ = δS +δR +iλ[V,·] generates one autonomous automorphism
+group αλ t (formally Hλ = ΩQ + HR + λV with HR = dΓ(DR)).
+8
+
+--- Page 9 ---
+Remark 5.2 (Why Rgr a —and not Ra—is the spectator). Let c = ψ(f′) ∈F(O) be any normal-
+ized CAR mode orthogonal to f. Then c∈ (Rgr a )1 is odd and anticommutes with BOTH a,a∗
+and B,B∗; hence c ˆ⊗ 1 commutes with V = a∗B + B∗a and with HS, so αλ t (c ˆ⊗ 1) = c ˆ⊗ 1
+identically. By contrast, r = Zac = (P−Q)c lies in the ungraded commutant Ra = N′ a∩F(O),
+yet r is still odd and therefore anticommutes with B,B∗ and hence with V: {r ˆ⊗ 1,V} = 0.
+Consequently, the ungraded commutant Ra is not fixed by αλ t, and the untwisted generator
+LD of (38) gives LD(c) = −2(Γ+P + Γ−Q)c̸= 0, failing by ≥ max(1−e−2Γ+τ, 1−e−2Γ−τ) > 0
+on odd modes. Both facts are machine-checked in Lean 4.36.0 and SymPy (Section 10).
+Define the thermal correlation functions
+C>(s) = ωβ(βs(B)B∗) = ⟨g,e−iDRs(1 + e−βDR)−1g⟩,
+C<(s) = ωβ(βs(B∗)B) = ⟨g,eiDRs(1 + eβDR)−1g⟩, (31)
+which obeyC>(s)+C<(−s) = ⟨g,e−iDRsg⟩ = {βs(B),B∗}. For smooth compactly supported g
+in three spatial dimensions: if mR > 0, stationary phase at p = 0 gives C>,C< = O(|s|−3/2) ∈
+L1(R); if mR = 0, three-fold integration by parts in ω = |p|≥ 0 (where the radial measure
+ω2dω kills the boundary values at ω = 0 and its first derivative, while nβ(±ω) is smooth
+on [0,∞)) gives C>,C< = O(|s|−3) ∈ L1(R) with finite first moment. Equivalently, take
+C>,C< ∈L1(R) as the explicit mixing hypothesis. Put
+Γ− =
+∫
+R
+eiΩsC>(s) ds, Γ+ =
+∫
+R
+e−iΩsC<(s) ds. (32)
+Because Ω >mR ≥ 0 does not meet the negative-energy spectrum (−∞,−mR] of DR, δ(Ω −
+DR) = δ(Ω −Ep)Π+(p), giving
+Γ− = 2πJg(Ω)[1 −nβ(Ω)], Γ+ = 2πJg(Ω)nβ(Ω), Γ+ Γ− = e−βΩ, (33)
+where nβ(ω) = (1 + eβω)−1 and
+Jg(ω) =
+∫
+R3
+d3p
+(2π)3 ⟨ˆg(p), Π+(p)ˆg(p)⟩δ(ω−Ep) ≥ 0. (34)
+Assume the Fermi-golden-rule positivity condition Jg(Ω) > 0. For van Hove time τ ≥ 0, define
+the reduced interaction-picture map on F(O) by
+~Rλ(τ)(x) = αS −τ/λ2 ◦ (id ˆ⊗ωβ) ◦αλ τ/λ2 (x ˆ⊗ 1). (35)
+Theorem 5.3 (Autonomous relativistic-bath realization on F(O) and A(O)). Under the
+mixing hypothesis C>,C< ∈L1(R) and Jg(Ω) > 0, there exists a real Lamb shift ∆ such that,
+for every finite T > 0,
+lim
+λ→0
+sup
+0≤τ≤T
+‖‖~Rλ(τ) −eτLgr D ‖‖ cb = 0 (36)
+on the full field algebra F(O) ≃Na ˆ⊗Rgr a , where the parity-twisted GKLS generator is
+Lgr D(x) = i[∆Q,x] + Γ+ ( aθ(x) a∗− 1 2 {P,x} ) + Γ− ( a∗θ(x) a− 1 2 {Q,x} ) . (37)
+Specifically:
+(i) Lgr D is a bounded normal GKLS generator on F(O) (with jump operators √Γ+ΓFa∗ and√Γ−ΓFa in any parity-covariant representation θ(x) = ΓFxΓF), preserves fermion parity
+and U(1) gauge invariance, and fixes the graded commutant Rgr a pointwise;
+9
+
+--- Page 10 ---
+(ii) on the even gauge-invariant observable algebra A(O) = F(O)0 (where θ|A(O) = id), Lgr D
+reduces identically to the untwisted generator
+LD(x) = i[∆Q,x] + Γ+
+(
+axa∗− 1 2 {P,x} ) + Γ− ( a∗xa− 1 2 {Q,x} ) , x∈A(O), (38)
+and fixes pointwise every even observable spacelike separated from O.
+Proof. Every y ∈ Rgr a satisfies [y ˆ⊗ 1,V ] = 0 and [y ˆ⊗ 1,HS ˆ⊗ 1] = 0, so αλ t ((uy) ˆ⊗ 1) =
+αλ t (u ˆ⊗ 1)(y ˆ⊗ 1) for all u ∈ Na and y ∈ Rgr a . Since ωβ is an even state (ωβ(b) = 0 on
+odd elements), (id ˆ⊗ωβ)(X(y ˆ⊗ 1)) = (id ˆ⊗ωβ)(X) y for every X ∈F(O) ˆ⊗FR. Therefore
+~Rλ(τ) = ~R(Na) λ (τ) ˆ⊗ idRgr a , where ~R(Na) λ (τ) is a parity-preserving UCP map on Na ≃M2(C).
+Similarly, for u∈Na and homogeneous y ∈Rgr a of parity |y|, graded commutation ya∗ =
+(−1)|y|a∗y and θ(y) = (−1)|y|y give aθ(uy) a∗ = (aθ(u) a∗)y and a∗θ(uy) a = (a∗θ(u) a)y, so
+Lgr D = L(Na) D ˆ⊗ idRgr a and Lgr D(y) = 0 for all y ∈ Rgr a . On Na, note that aθ(a)a∗ = 0 = aaa∗,
+aθ(P )a∗ = aPa∗, and aθ(Q)a∗ = aQa∗, so L(Na) D coincides on Na with the standard Davies
+generator for the two-level system coupled to the integrable KMS bath (31) at Bohr frequencies
+±Ω [15, 16]. Since ~R(Na) λ (τ) −eτL(Na) D is parity-preserving on Na, Lemma 5.1 yields
+‖‖~Rλ(τ) −eτLgr D ‖‖ cb = ‖‖~R(Na) λ (τ) −eτL(Na) D ‖‖ cb −→ 0
+uniformly on [0,T ]. In any covariant representation θ(x) = ΓFxΓF, setting L+ = ΓFa∗ and
+L− = ΓFa gives L∗ +xL+ = aθ(x)a∗, L∗ +L+ = P, L∗ −xL− = a∗θ(x)a, and L∗ −L− = Q, proving
+GKLS complete positivity on F(O). On A(O), θ = id, giving (38), and every even observable
+spacelike to O lies in (Rgr a )0 and is fixed pointwise.
+Corollary 5.4 (Autonomous-bath maintenance law). Let Γ = Γ+ +Γ− = 2πJg(Ω) > 0, define
+φ0,φ1 on A(O) as in Corollary 4.2, and set ηD = (Γ−/Γ)φ0 + (Γ+/Γ)φ1. Then ηD is faithful
+and invariant under eτLD, the Lamb shift drops out of the binary sector, φτ = (1−pτ)φ0+pτφ1
+with pτ = (Γ+/Γ)(1 −e−Γτ), and
+kBT
+τ
+[
+D(φ0∥ηD) −D(φτ∥ηD)
+]
+= kBT Γ+ log(1/τ) + O(1), Γ+ = 2πJg(Ω)nβ(Ω). (39)
+6 Finite-coupling Volterra bounds, concrete all-time Dirac
+control, and the Zeno obstruction
+Because the exchange coupling (30) is quadratic in CAR fields, the reservoir can be eliminated
+exactly without Born truncation. In this section we use the full signed Dirac Hamiltonian DR
+of (28) and the exact conjugate-paired thermal memory equation, resolving Material Error 2
+of Version 1.
+For s≥ 0, define the exact retarded and thermal kernels using the signed Dirac operator
+DR:
+K(s) = eiΩs⟨g,e−iDRsg⟩HR, K+(s) = e−iΩsC<(s) = e−iΩs⟨g,eiDRs(1 + eβDR)−1g⟩HR,
+(40)
+and impose the explicit first-moment finiteness condition
+Mj :=
+∫ ∞
+0
+sj( |K(s)| + |K+(s)| ) ds<∞, j = 0, 1. (41)
+In the massless case mR = 0 with g ∈ C∞ c (BR(0); C4), D2 R = −∆ implies by the strong
+Huygens principle in 3 + 1 dimensions that K(s) = 0 identically for all |s|> 2R, while three-
+fold radial integration by parts gives K+(s) = O(|s|−3); hence (41) holds automatically. For
+10
+
+--- Page 11 ---
+mR > 0, (41) holds whenever ˆg(p) vanishes to order ≥ 1 at the stationary threshold p = 0
+(giving O(|s|−5/2) decay). Define the half-sided integrals
+κ :=
+∫ ∞
+0
+K(s) ds, κ+ :=
+∫ ∞
+0
+K+(s) ds. (42)
+Since K(s) = K(−s) and K+(s) = K+(−s), we obtain for Ω >mR ≥ 0:
+2 Re κ =
+∫
+R
+eiΩs⟨g,e−iDRsg⟩ds = 2π⟨g,δ(Ω −DR)g⟩
+= 2πJg(Ω) = Γ+ + Γ− = Γ,
+(43)
+while 2 Re κ+ = Γ+ and ∆ := Im κ is the Lamb shift in (37).
+Remark 6.1 (Why the positive-energy operator hR = |DR| fails). If one erroneously replaces
+DR = Ep(Π+ − Π−) in (40) by the positive-energy operator hR = Ep(Π+ + Π−), then 2 Re κ
+becomes 2π
+∫ d3p
+(2π)3 ∥ˆg(p)∥2δ(Ω −Ep), which adds the spurious negative-energy contribution
+2π
+∫
+⟨ˆg(p), Π−(p)ˆg(p)⟩δ(Ω − Ep). For any nonzero compactly supported spinor g, Paley–
+Wiener analyticity forces Π−ˆg ̸= 0; in particular, for the radial datum gR of Definition 6.5,∫
+S2 Π−(σ) dσ =
+∫
+S2 Π+(σ) dσ = 2πI4, so using hR doubles Γ exactly.
+Lemma 6.2 (Exact scalar memory equations). On Na ≃ M2(C), the reduced interaction-
+picture map ~R(Na) λ (τ) is unital, parity-preserving, and gauge-covariant:
+~R(Na) λ (τ)(a) = vλ(τ) a, ~R(Na) λ (τ)(Q) = |vλ(τ)|2Q + zλ(τ) 1, (44)
+where |vλ(τ)|≤ 1, vλ(0) = 1, zλ(0) = 0, and (vλ,zλ) satisfy the exact integro-differential
+equations
+˙vλ(τ) = −
+∫ τ/λ2
+0
+K(s) vλ(τ −λ2s) ds, (45)
+˙zλ(τ) = 2 Re
+[
+vλ(τ)
+∫ τ/λ2
+0
+K+(s)vλ(τ −λ2s) ds
+]
+. (46)
+The Davies channel eτL(Na) D has the same form (44) with
+vD(τ) = e−κτ, zD(τ) = Γ+ Γ ( 1 −e−Γτ) . (47)
+Proof. Because Hλ is number-preserving and quadratic on C ⊕HR, the Heisenberg creation
+operator evolves linearly as a∗(t) = uλ(t) a∗ + χ∗(ft) with uλ(0) = 1, f0 = 0, and |uλ(t)|2 +
+∥ft∥2 = 1. Computing i[Hλ,a∗] = iΩa∗ + iλχ∗(g) and i[Hλ,χ∗(f)] = iχ∗(DRf) + iλ⟨g,f⟩a∗
+yields
+d
+dtuλ(t) = iΩuλ(t) + iλ⟨g,ft⟩, ˙ft = iDRft + iλuλ(t) g.
+Solving the second equation by Duhamel’s formula gives ft = iλ
+∫t
+0 eiDR(t−s)guλ(s) ds. Substi-
+tuting into the first equation, taking complex conjugates, and putting vλ(τ) = eiΩτ/λ2 uλ(τ/λ2)
+produces (45) with K(s) = eiΩs⟨g,e−iDRsg⟩.
+For Q(t) = a∗(t)a(t), gauge invariance of ωβ kills cross terms, leaving ~R(Na) λ (τ)(Q) =
+|vλ(τ)|2Q + zλ(τ)1 with zλ(λ2t) = ωβ(χ∗(ft)χ(ft)) = ⟨ft,nβ(DR)ft⟩. Differentiating z(t) =
+⟨ft,nβ(DR)ft⟩ and noting that Re ⟨ft,nβ(DR)iDRft⟩ = 0 (as nβ(DR)DR is self-adjoint), we
+obtain
+˙z(t) = 2 Re ⟨ft,nβ(DR)iλuλ(t)g⟩ = 2λ2 Re
+[
+uλ(t)
+∫ t
+0
+⟨g,e−iDR(t−s)nβ(DR)g⟩uλ(s) ds
+]
+.
+11
+
+--- Page 12 ---
+Taking the complex conjugate inside Re[··· ] and changing to van Hove variables τ = λ2t,
+r = t−s yields (46). Notice that under the Davies replacement vλ(τ −λ2s) → vD(τ) and
+upper limit ∞, the oscillatory Lamb-shift phase e∓i∆τ cancels identically in vD(τ)vD(τ) =
+|vD(τ)|2 = e−Γτ, giving ˙zD(τ) = 2 Re(κ+)e−Γτ = Γ+e−Γτ and hence (47).
+Theorem 6.3 (Finite-coupling Davies bound). Assume (41). For every finite T > 0 and
+every nonzero λ∈ R,
+sup
+0≤τ≤T
+‖‖~Rλ(τ) −eτLgr D ‖‖ cb ≤ϵλ,T := 9λ2M1(1 + M0T )2 (48)
+on the full local field algebra F(O) ≃Na ˆ⊗Rgr a , and therefore on A(O) with the same constant.
+Proof. Write v = vD. From (45) and |vλ|≤ 1 we have | ˙vλ(τ)|≤ M0. Subtracting ˙v = −κv
+gives d dτ (vλ−v) = −κ(vλ−v) +d1(τ) +d2(τ), where the delay defect obeys |d1(τ)|≤λ2M0M1
+and the tail defect obeys |d2(τ)|≤Rλ(τ) :=
+∫∞
+τ/λ2 |K(s)|ds. Since Re κ = Γ/2 ≥ 0, variation of
+constants is contractive, and Tonelli’s theorem gives
+∫T
+0 Rλ(τ) dτ ≤λ2 ∫∞ 0 s|K(s)|ds≤λ2M1.
+Thus
+ET := sup
+0≤τ≤T
+|vλ(τ) −v(τ)|≤λ2M1(1 + M0T ). (49)
+Applying the same delay–tail–coefficient decomposition to (46), with ||vλ|2 −|v|2|≤ 2ET and
+|κ+|≤M0, yields for 0 ≤τ ≤T:
+|zλ(τ) −zD(τ)|≤ 2
+[
+λ2M0M1T + λ2M1 + 2M0TET ] ≤ 2λ2M1(1 + M0T )(1 + 2M0T ). (50)
+Now let ∆Φ = ~R(Na) λ (τ) −eτL(Na) D , with δv = vλ −v, δw = |vλ|2 −|v|2, δz = zλ −zD. For any
+n≥ 1 and X =
+(
+X00 X01
+X10 X11
+)
+∈M2(Mn(C)), using ∆Φ(1) = 0 and ∆Φ(Q) = δzP + (δw + δz)Q
+gives
+(idMn ⊗ ∆Φ)(X) =
+(
+δz(X11 −X00) δvX01
+δvX10 (δw + δz)(X11 −X00)
+)
+.
+Splitting into diagonal and off-diagonal block matrices and using ∥Xij∥≤∥X∥, ∥X11 −X00∥≤
+2∥X∥, and |δw|≤ 2|δv| gives
+∥∆Φ∥cb ≤|δv| + 2(|δw| + |δz|) ≤ 5ET + 2|zλ(τ) −zD(τ)|. (51)
+Substituting (49)–(50) with x = M0T ≥ 0 gives λ2M1[5(1 + x) + 4(1 + 3x + 2x2)] = λ2M1(9 +
+17x + 8x2) ≤ 9λ2M1(1 + x)2 (machine-checked in Lean 4.36.0). Finally, Lemma 5.1 extends
+the bound with identical constant to F(O) = Na ˆ⊗Rgr a .
+Corollary6.4 (Stabilityofthemaintenancelawatfinitecoupling). Let q∗ := min{Γ+/Γ, Γ−/Γ}>
+0, fix T > 0, and suppose ϵλ,T ≤ 1. If φλ,τ is the exact finite-coupling reduced state evolved
+from φ0, then for 0 <τ ≤T,
+⏐⏐D(φλ,τ∥ηD) −D(φτ∥ηD) ⏐⏐≤h2(ϵλ,T/2) + ϵλ,T| log q∗|, (52)
+and the power discrepancy obeys |Pλ(τ) −PD(τ)|≤kBTτ−1[h2(ϵλ,T/2) + ϵλ,T| log q∗|]. Conse-
+quently,
+λ2 log(1/|λ|) = o ( τ log(1/τ) ) (53)
+is sufficient for the exact finite-coupling power to retain the leading coefficient kBT Γ+ in a
+joint limit (λ,τ) → (0, 0).
+Proof. Dualizing (48) gives ∥φλ,τ|Na −φτ|Na∥1 ≤ ϵλ,T while the spectator state on (Rgr a )0 is
+unchanged. Applying Audenaert’s sharp two-dimensional entropy-continuity inequality [18]
+and | Tr[(ρ−σ) log ηD]|≤∥ρ−σ∥1| log q∗| proves (52); since h2(cλ2) = O(λ2 log(1/|λ|)), (53)
+makes the error negligible relative to log(1/τ).
+12
+
+--- Page 13 ---
+We now discharge the all-time translation-analyticity assumptions for one displayed com-
+pactly supported massless Dirac datum.
+Definition 6.5 (Explicit compact massless Dirac form factor). Fix Ω > 0, set R = (2Ω)−1,
+and define
+bR(x) =
+{
+exp
+[
+− (1 −|x|2/R2)−1] , |x|<R,
+0, |x|≥R, gR = N(−∆)2(bRξ), (54)
+where 0 ̸= ξ ∈ C4 and N > 0 normalizes ∥gR∥L2(R3;C4) = 1. Then gR ∈ C∞ c (BR(0); C4) and
+ˆgR(p) = N|p|4ˆbR(p) ξ.
+Lemma 6.6 (Araki–Wyss regularity and on-shell positivity). For the massless charged Dirac
+reservoir (mR = 0) and the datum gR of (54), under the charge-conjugate unitary gluing of the
+negative-energy Araki–Wyss fiber with the positive-energy multiplicity fiber, the two thermally
+dressed energy–angular form factors have scalar profiles
+u5ˆbR(uσ)√
+1 + e−βu, e−βu/2u5ˆbR(uσ)√ 1 + e−βu (55)
+multiplying u-independent angular spin projectors Π+(σ) and their charge conjugates. For
+every 0 < θ′ < π/β, their energy translates u ↦→ u + θ and first two energy derivatives lie
+uniformly in L2(R ×S2) for |Im θ|≤θ′. Moreover,
+JgR(ω) = cRω10|ˆbR(ω)|2, cR = N 2∥ξ∥2 4π2 > 0, (56)
+so JgR(ω) = O(ω10) at threshold and JgR(Ω) > 0.
+Proof. The massless radial spectral transform contributes one factor u and (−∆)2 contributes
+u4; charge-conjugate gluing makes the threshold factor u5 smooth across u = 0. The radial
+Fourier transform ˆbR(uσ) = ˆbR(u) is an even entire function of u obeying the Paley–Wiener
+bounds |∂j uˆbR(u + θ)|≤ CM,j,θ′eR|Im θ|(1 + |u|)−M for every M ∈ N and j = 0, 1, 2. Both
+thermal weights (1 + e−βu)−1/2 and (1 + eβu)−1/2 are analytic and uniformly bounded with
+all derivatives on every closed substrip |Im u| ≤ θ′ < π/β (the nearest branch points lie
+at Im u = ±π/β). Hence the translated profiles (55) and their derivatives are uniformly
+in L2(R ×S2) on |Im θ| ≤ θ′. On the sphere, ∫ S2 Π+(σ) dσ = 2πI4 (the odd α ·σ term
+integrates to zero), yielding (56). Finally, because 0 < Ωr < ΩR = 1/2 < π on (0,R),
+ˆbR(Ω) = 4π ∫R 0 r2bR(r) sin(Ωr) Ωr dr> 0, proving JgR(Ω) > 0.
+Theorem 6.7 (Concrete all-time compact-Dirac approximation). Consider the autonomous
+exchange model (30) with mR = 0, g = gR from Definition 6.5, and a product initial state
+with the reservoir in ωβ. Include the second-order Lamb shift in Lgr D. There exist λ0 =
+λ0(β, Ω,R,ξ) > 0 and C <∞ such that
+sup
+t≥0
+‖‖Rλ(t) −et(LS+λ2Lgr D)‖‖ cb ≤C|λ|, 0 <|λ|≤λ0, (57)
+on F(O) ≃ Na ˆ⊗Rgr a (and on A(O) with LD), where Rλ(t) = (id ˆ⊗ωβ) ◦αλ t (· ˆ⊗ 1). No
+additional reduced-residue or reduced-remainder hypothesis is assumed.
+Proof. By Lemma 5.1, it suffices to prove the bound on Na ≃ M2(C) and extend by ˆ⊗idRgr a
+with identical cb norm. Under a Klein representation of Na ˆ⊗FR, the parity-even exchange V
+becomes a finite sum ∑ j Gj ⊗ϕj(gR) of bounded self-adjoint qubit matrices Gj tensored with
+CAR field quadratures ϕj, commuting with the free dynamics and the even KMS state. The
+13
+
+--- Page 14 ---
+reduced dynamics on Na therefore belongs to the thermal free-Fermi resonance class of Merkli–
+Starr [19], with the Dirac spin–charge multiplicity simply enlarging the finite angular fiber
+L2(S2) ⊗ C8. Lemma 6.6 verifies their energy-translation analyticity hypothesis on |Im θ|≤
+θ′ < π/β, and (56) verifies simple Fermi-golden-rule splitting of the four Davies eigenvalues
+0,−Γ,−Γ/2 ±i∆ with Γ > 0. Spectral deformation of the Liouvillian [19] yields
+R(Na) λ (t) =
+3∑
+j=0
+eitzj(λ) ˆPj(λ) + ˆEλ(t), zj(λ) = ej + λ2z(2) j + O(λ4), ˆPj(λ) = ˆP (0) j + O(|λ|),
+with supt≥0 ∥ˆEλ(t)∥≤C|λ|. Foreachdecayingresonance(Im z(2) j ≥ Γ/2 > 0), supt≥0 λ4te−cλ2t =
+O(λ2), while residue and contour errors are O(|λ|). Equivalence of operator and cb norms on
+the fixed space M2(C) (∥Φ∥cb ≤ 2∥Φ∥) and Lemma 5.1 complete the proof.
+Hypothesis 6.8 (Quadratic reduced resonance refinement). For a translation-analytic Dirac
+datum with the simple FGR resonances of Theorem 6.7, assume after taking the reservoir KMS
+expectation the reduced bounds zj(λ) = ej +λ2z(2) j +O(λ4), ˆPj(λ) = ˆP (0) j +O(λ2), ∥ˆEλ(t)∥cb ≤
+Cλ2e−cλ2t, and the stationary matching bound ∥ρ∞(λ) −ρβ,S∥1 ≤ Cλ2, uniformly for small
+real λ. These are independent coefficient-level hypotheses, not claimed from Lemma 6.6 alone.
+Theorem 6.9 (Conditional quadratic all-time refinement). Under Hypothesis 6.8, with the
+Lamb shift included in Lgr D, there exist λ0,C <∞ such that, on F(O) ≃Na ˆ⊗Rgr a ,
+sup
+τ≥0
+‖‖~Rλ(τ) −eτLgr D ‖‖ cb ≤Cλ2, 0 <|λ|≤λ0. (58)
+Keeping the exact pole positions, residues, and stationary state yields a resonance approxi-
+mation Rres λ (t) with exponentially decaying error (not automatically completely positive); if in
+addition these reduced data admit a trace-preserving GKLS embedding etM(λ) with invariant
+state ρ∞(λ) (as in [20]), then ∥Rλ(t) −etM(λ)∥cb ≤C(|λ| + λ2t)e−cλ2t for all t≥ 0.
+Proof. Identical to Theorem 6.7, substituting the O(λ2) reduced residue, stationary-matching,
+and contour bounds of Hypothesis 6.8 (noting that reservoir parity λ↦→−λ leaves ωβ invari-
+ant, so Rλ is even in λ), and applying Lemma 5.1 to lift from Na to F(O). Under the
+GKLS-embedding clause, the renormalized construction of [20] gives the exponentially decay-
+ing bound.
+We now prove the complementary short-time Zeno obstruction directly in the C∗/von
+Neumann interaction picture, with no boundedness assumption on HR and no trace-class
+assumption—covering the unbounded Dirac KMS bath of Section 5 verbatim.
+Proposition 6.10 (Fixed-coupling Zeno obstruction for unbounded reservoirs). Let α0 t =
+αS t ˆ⊗βt be any uncoupled autonomous dynamics (with arbitrarily unbounded reservoir generator
+δR), let V = V∗ be a bounded self-adjoint interaction, and let αλ t be the perturbed dynamics
+generated by δλ = δS + δR + iλ[V,·]. Suppose αS t (Q) = Q for a projection Q = 1 −P, and let
+Ψ0 = φ0 ˆ⊗ωR be a product state with φ0(Q) = 0 and ωR ◦βt = ωR. Then, for every λ ∈ R
+and every t≥ 0,
+0 ≤ Ψ0
+(
+αλ t (Q ˆ⊗ 1) ) ≤λ2∥V∥2t2 + 4 3(|λ|∥V∥t)3. (59)
+If (u,s) ↦→ Ψ0(V (u)(Q ˆ⊗ 1)V (s)) (where V (s) = α0 s(V )) is continuous at (0, 0), then
+lim
+t↓0
+Ψ0
+(
+αλ t (Q ˆ⊗ 1) )
+t2 = λ2Ψ0 ( V (Q ˆ⊗ 1)V ) ≥ 0. (60)
+14
+
+--- Page 15 ---
+For the autonomous Dirac KMS bath (30) with φ0(P ) = 1, Ψ0(V (Q ˆ⊗ 1)V ) = C<(0). Conse-
+quently, the exact physical-time support-leakage derivative at any fixed λ is zero: the Davies
+t log(1/t) singularity is necessarily a kinetic joint-limit phenomenon (53), never a literal fixed-
+λ, t↓ 0 law.
+Proof. Since αS t (Q) = Q and ωR ◦βt = ωR, the interaction-picture cocycle γλ t = α0 −t ◦αλ t
+satisfies Ψ0(αλ t (Q ˆ⊗ 1)) = Ψ0(γλ t (Q ˆ⊗ 1)). Because V (s) = α0 s(V ) is bounded with ∥V (s)∥ =
+∥V∥, the Dyson expansion converges in norm for all t≥ 0:
+γλ t (Q ˆ⊗ 1) = Q ˆ⊗ 1 + iλ
+∫ t
+0
+[V (s),Q ˆ⊗ 1] ds−λ2
+∫ t
+0
+∫ s
+0
+[V (u), [V (s),Q ˆ⊗ 1]] duds + R3(t),
+with ∥R3(t)∥ ≤ (2|λ|∥V∥t)3 6 = 4 3 (|λ|∥V∥t)3. By the Cauchy–Schwarz inequality, |Ψ0((Q ˆ⊗
+1)X)|2 ≤ Ψ0(Q ˆ⊗ 1)Ψ0(X∗X) = 0, so Ψ0((Q ˆ⊗ 1)X) = Ψ0(X(Q ˆ⊗ 1)) = 0 for every bounded
+X. Thus the zeroth- and first-order terms vanish identically, while the double-commutator
+identity (machine-checked in Lean 4.36.0) yields
+−Ψ0
+(
+[V (u), [V (s),Q ˆ⊗ 1]] ) = Ψ0 ( V (u)(Q ˆ⊗ 1)V (s) + V (s)(Q ˆ⊗ 1)V (u) ) .
+Integrating over 0 ≤u≤s≤t gives λ2Ψ0 ( Wt(Qˆ⊗ 1)Wt ) with Wt = ∫t 0 V (s) ds, ∥Wt∥≤∥V∥t,
+proving (59) and (60). For (30), V (Q ˆ⊗ 1)V = (B∗a)Q(a∗B) = P (B∗B), whose expectation
+in φ0 ˆ⊗ωβ is φ0(P )ωβ(B∗B) = C<(0).
+7 Relative-Cauchy completion, exact causal factorization, and
+the locality obstruction
+We now construct the background-covariant two-Dirac-field theory on arbitrary globally hy-
+perbolic spin spacetimes [21, 22, 23, 14], fixing the causal factorization order (Material Error 3
+of Version 1), proving the exact infinite-rank locality obstruction, and tightening the stationary
+Feshbach bridge.
+Let M = (M,g, s) be an oriented, time-oriented, globally hyperbolic four-dimensional
+spin spacetime, with two charged spinor bundles SS,SR → M, formally self-adjoint Dirac
+operators DS,DR, and D0 = DS ⊕DR. For a smooth compactly supported bundle morphism
+κ : SR →SS with support K = supp κ, define the gauge-neutral, formally self-adjoint zeroth-
+order coupling
+Rκ =
+(
+0 κ
+κ† 0
+)
+, Dλ,κ = D0 + λRκ, λ∈ R. (61)
+Let G+ 0 ,G+ λ,κ be the retarded Green operators (supp G+f ⊂ J+(supp f)) and G− 0 ,G− λ,κ the
+advanced Green operators (supp G−f ⊂ J−(supp f)), with S0 := G− 0 −G+ 0 . The retarded
+(past) and advanced (future) Møller maps on spacelike-compact solution spaces are
+r± λ,κ = 1 −λG± λ,κRκ : Solsc(D0) → Solsc(Dλ,κ), (r± λ,κ)−1 = 1 + λG± 0 Rκ, (62)
+verified directly from the resolvent identities G± λ,κ −G± 0 = −λG± λ,κRκG± 0 = −λG± 0 RκG± λ,κ
+(machine-checked in Lean 4.36.0). Note carefully the identification regions:
+• r+ λ,κϕ = ϕ on M \J+(K) (the past identification region, e.g. on any Cauchy surface
+Σ−≺K);
+• r− λ,κϕ = ϕ on M \J−(K) (the future identification region, e.g. on any Cauchy surface
+Σ+ ≻K).
+15
+
+--- Page 16 ---
+Accordingly, the Fewster–Verch past-to-future relative Cauchy scattering map on Solsc(D0) is
+sλ,κ := (r− λ,κ)−1r+ λ,κ = (1 + λG− 0 Rκ)(1 −λG+ λ,κRκ), (63)
+which maps past Cauchy data on Σ− forward across K to future Cauchy data on Σ+.
+Theorem 7.1 (Covariant relative-Cauchy Dirac coupling and causal factorization). For every
+(M,κ) and λ∈ R:
+(i) Dλ,κ is Green-hyperbolic and possesses unique retarded and advanced Green operators
+G± λ,κ;
+(ii) sλ,κ = (r− λ,κ)−1r+ λ,κ is unitary on the completed one-particle CAR Hilbert space and in-
+duces a gauge- and parity-preserving CAR automorphism
+Θλ,κ = CAR
+[
+(r− λ,κ)−1r+ λ,κ ] ; (64)
+(iii) (M,κ) ↦→ Θλ,κ is natural under orientation-, time-orientation-, metric-, and spin-
+preserving causally convex embeddings carrying κ to κ′;
+(iv) Θλ,κ fixes pointwise every local algebra in the causal complement K⊥ = M \ [J+(K) ∪
+J−(K)];
+(v) (Causal factorization) if K1 = supp κ1 is causally later than K2 = supp κ2 (meaning
+K2 ∩J+(K1) = ∅, so there exist Cauchy surfaces Σ−≺K2 ≺ Σ0 ≺K1 ≺ Σ+), then the
+past-to-future scattering maps factorize in forward chronological order:
+sλ,κ1+κ2 = sλ,κ1 sλ,κ2 , Θλ,κ1+κ2 = Θλ,κ1 ◦ Θλ,κ2 , (65)
+whereas the inverse (future-to-past) scattering map sbwd λ,κ := (r+ λ,κ)−1r− λ,κ = s−1 λ,κ obeys
+the exact reverse order sbwd λ,κ1+κ2 = sbwd λ,κ2 sbwd λ,κ1 . For causally disjoint K1,K2, both orders
+coincide and Θλ,κ1 , Θλ,κ2 commute.
+All statements descend to the even gauge-invariant observable algebra.
+Proof. Items (i)–(iv) follow from Bär’s stability of Green hyperbolicity under zeroth-order
+perturbations [23], invariance of the Dirac inner product (ϕ,ψ)Σ =
+∫
+Σϕγ(nΣ)ψdΣ under
+formally self-adjoint evolution, uniqueness of G± λ,κ under causally convex embeddings, and
+finite propagation on K⊥.
+For item (v), let ϕ− ∈ Solsc(D0) and set ψ = r+ λ,κ1+κ2 ϕ− ∈ Solsc(Dλ,κ1+κ2 ). On the past
+region M \J+(K1 ∪K2) (containing Σ−), ψ = ϕ−. Since K1 lies strictly to the future of
+Σ0, ψ solves Dλ,κ2 ψ = 0 on the causal past of Σ0, hence agrees on Σ0 with r+ λ,κ2 ϕ− and
+therefore with the free solution ϕ0 = (r− λ,κ2 )−1r+ λ,κ2 ϕ− = sλ,κ2 ϕ−. To the future of Σ0, K2
+does not meet J+(Σ0), so ψ solves Dλ,κ1 ψ = 0 there with Cauchy data ϕ0 on Σ0, hence equals
+r+ λ,κ1 ϕ0 on J+(Σ0) and agrees on Σ+ with (r− λ,κ1 )−1r+ λ,κ1 ϕ0 = sλ,κ1 sλ,κ2 ϕ−. Thus sλ,κ1+κ2 =
+sλ,κ1 sλ,κ2 . As an explicit perturbative check at O(λ2), expanding (63) gives sλ,κ = 1+λS0Rκ−
+λ2S0RκG+ 0 Rκ + O(λ3); causal ordering forces Rκ2 G+ 0 Rκ1 = 0 and Rκ1 G− 0 Rκ2 = 0, hence
+−Rκ1 G+ 0 Rκ2 = +Rκ1 S0Rκ2 , so the O(λ2) cross term is +λ2S0Rκ1 S0Rκ2 , matching sλ,κ1 sλ,κ2 .
+Taking inverses gives sbwd λ,κ1+κ2 = sbwd λ,κ2 sbwd λ,κ1 (with O(λ2) cross term +λ2S0Rκ2 S0Rκ1 ). Both
+identities are verified in Lean 4.36.0 and nonperturbatively on an exact discrete causal chain
+in SymPy (Section 10).
+Proposition 7.2 (Exact rank-one locality obstruction). Let Σ be a smooth spacelike Cauchy
+surface meeting the interior of K = supp κ. If Rκ|Σ is nonzero on a subset of positive measure,
+then multiplication by Rκ|Σ on the one-particle Cauchy space has infinite rank and cannot
+16
+
+--- Page 17 ---
+equal a finite-rank exchange |f⟩⟨g| + |g⟩⟨f|. Moreover, the free Minkowski Dirac Hamiltonian
+has no nonzero compactly supported stationary one-particle eigenmode, and no smooth local
+static potential admits a compactly supported Dirac bound state under the unique continuation
+property [24].
+Proof. Pick infinitely many smooth Cauchy data with mutually disjoint supports inside {x∈
+Σ : Rκ(x) ̸= 0}andvaluesoutside ker Rκ(x); theirimagesarenonzeroandpairwiseorthogonal,
+proving infinite rank. The free Minkowski Dirac operator has purely absolutely continuous
+spectrum, and for a smooth local static potential, ellipticity of the spatial Dirac operator and
+unique continuation forbid compactly supported eigenfunctions [24].
+To bridge the strictly local coupling (61) back to the Davies limit, specialize to a stationary
+slab of M with a covariantly specified static external potential in DS whose uncoupled one-
+particle Hamiltonian h0 has a normalized simple bound mode f of energy Ω separated from
+the remaining spectrum. Put
+Pf = |f⟩⟨f|, Qf = 1 −Pf, g = QfRκf, hQ,µ = Qf(h0 + µRκ)Qf, (66)
+noting that PfRκPf = 0 because Rκ is off-diagonal across species.
+Lemma 7.3 (Exact stationary Feshbach equation). Within a stationary coupling plateau, the
+bound-mode survival amplitude uλ(t) = ⟨f,e−ihλtf⟩ obeys
+˙uλ(t) + iΩuλ(t) + λ2
+∫ t
+0
+Kλ(t−s)uλ(s) ds = 0, Kµ(s) = ⟨g,e−ihQ,µsg⟩. (67)
+Preparing the complementary modes QfH in the gauge-invariant quasi-free β-KMS state of
+hQ,λ, the reduced bound-mode CAR channel is gauge-covariant and quasi-free, and its thermal
+injection coefficient obeys (46) with ~K+,λ(s) = e−iΩsK+,λ(s), where K+,µ(s) = ⟨g,eihQ,µs(1 +
+eβhQ,µ)−1g⟩.
+Proof. Projecting the one-particle Schrödinger equation for e−ihλtf onto Pf and Qf and ap-
+plying Duhamel’s formula to the Qf-component gives (67); CAR second quantization with the
+quasi-free KMS state on QfH yields the thermal injection equation exactly as in Lemma 6.2.
+Introduce the uniform Feshbach moment and Lipschitz constants (taken as explicit condi-
+tional hypotheses of the quantitative bridge):
+Mj = sup
+|µ|≤λ0
+∫ ∞
+0
+sj( |Kµ(s)| + |K+,µ(s)| ) ds, j = 0, 1,
+L0 = sup
+0<|µ|≤λ0
+1
+|µ|
+∫ ∞
+0
+(
+|Kµ(s) −K0(s)| + |K+,µ(s) −K+,0(s)|
+)
+ds.
+(68)
+Theorem 7.4 (Conditional covariant-to-Davies quantitative bridge). Assume (68) are finite
+and that the on-shell Fermi-golden-rule rate of (K0,K+,0) at Ω is strictly positive. Let ~Rloc λ (τ)
+be the exact selected-bound-mode interaction-picture channel and eτL(0) D the Davies channel of
+(~K0,~K+,0). Then, for |λ|≤λ0,
+sup
+0≤τ≤T
+‖‖~Rloc λ (τ) −eτL(0) D ‖‖ cb ≤ 9 [ λ2M1(1 + M0T )2 + |λ|L0T (1 + M0T ) ] . (69)
+If QfRκQf = 0, then L0 = 0 and (69) reduces to Theorem 6.3; for any nonzero strictly
+local multiplier this finite-rank degeneracy is excluded by Proposition 7.2. Consequently, in
+the generic local case L0 > 0, the sufficient joint maintenance regime narrows from (53) to
+|λ| log(1/|λ|) = o(τ log(1/τ)).
+17
+
+--- Page 18 ---
+Proof. Setting vλ(τ) = eiΩτ/λ2 uλ(τ/λ2), Lemma 7.3 becomes (45)–(46) with ~Kλ(s) :=
+eiΩsKλ(s) and ~K+,λ(s) := e−iΩsK+,λ(s). Since |e±iΩs| = 1, |~Kµ(s)| = |Kµ(s)| and
+|~Kµ(s)−~K0(s)| = |Kµ(s)−K0(s)| (and likewise for ~K+,µ). Repeating the proof of Theorem 6.3
+uniformly via (68) adds at most |λ|L0T to Eloc T , giving Eloc T ≤λ2M1(1 + M0T ) + |λ|L0T and
+|zλ(τ) −z(0) D (τ)|≤ 2 [ λ2M1(1 + M0T )(1 + 2M0T ) + |λ|L0T (1 + 2M0T ) ] .
+Substituting into (51) yields λ2M1(9 + 17x + 8x2) + |λ|L0T (9 + 8x) ≤ 9[λ2M1(1 + x)2 +
+|λ|L0T (1 + x)] for x = M0T ≥ 0 (machine-checked in Lean 4.36.0).
+8 Soft support, faithful-family saturation, and the conditional
+corridor
+Let P + Q = 1 in finite dimension, let ρ = PρP be faithful on PH, let τ = QτQ be faithful
+on QH, and define the faithful softened target
+ρε = (1 −ε)ρ + ετ, 0 <ε< 1. (70)
+Theorem 8.1 (Exact soft-boundary entropy identity). Let L be a bounded trace-preserving
+Hermiticity-preserving generator, Xε = L(ρε), and bε = Tr(QXε). Then
+d
+dtS(etLρε)
+⏐⏐⏐⏐
+t=0
+= bε log 1 −ε ε − Tr(PXεP log ρ) − Tr(QXεQ log τ). (71)
+If etL is positive for t≥ 0, then a = Tr[QL(ρ)] ≥ 0, and for fixed ρ,τ,L,H:
+− d dtF (etLρε) ⏐⏐⏐⏐ t=0 = kBTa log(1/ε) + O(1), ε↓ 0. (72)
+Adding a Hamiltonian term −i[K,·] leaves both bε and (71) unchanged.
+Proof. Because ρε is faithful and Tr Xε = 0, d dtS(etLρε) ⏐⏐⏐ t=0 = − Tr(Xε log ρε), with log ρε =
+P (log(1−ε)+log ρ)P +Q(log ε+log τ)Q. Off-diagonal blocks of Xε drop out, and Tr(PXε) =
+−bε, giving (71). Since bε = (1 −ε)a + ε Tr[QL(τ)] = a + O(ε), ε log(1/ε) → 0, and the
+two block-log traces and − Tr(HXε) remain bounded as ε ↓ 0, (72) follows. Cyclicity gives
+Tr(Q[K,ρε]) = 0 and Tr([K,ρε] log ρε) = 0.
+Example 8.2 (One-way two-level crossover). Let J = |1⟩⟨0|, L = γD[J], H = 0, and
+ρε = diag(1 −ε,ε). Then pε(t) = 1 − (1 −ε)e−γt and Πε(t) = kBTt−1[h2(pε(t)) −h2(ε)]
+obeys limt↓0 Πε(t) = kBTγ(1 −ε) log 1−ε ε at fixed ε > 0, while Π0(t) = kBTγ log(1/t) + O(1)
+(Figure 1(a)).
+Theorem 8.3 (Faithful-family realization and exponent saturation). Let φ0,φ1,ηr, and (Φt)
+be as in Theorem 3.1, with Λ = κ+ + κ−, π = κ+/Λ, and φε = (1 −ε)φ0 + εφ1. Every
+φε (0 < ε < 1) is faithful on M, with exact orbit Φt,∗φε = (1 −pε(t))φ0 + pε(t)φ1, pε(t) =
+π + (ε−π)e−Λt. Defining Pε(t) = kBTt−1[D(φε∥ηr) −D(Φt,∗φε∥ηr)], for every α > 0 the
+faithful family ε(t) = tα satisfies
+Ptα(t) = kBTκ+ min{α, 1} log(1/t) + O(1), t↓ 0. (73)
+Proof. Each φε (0 <ε< 1) is faithful since P +Q = 1 and φ0,φ1 are faithful on PMP,QMQ.
+Bidirectional data processing (as in Theorem 3.1) gives D(φp∥ηr) = (1 −p) log 1−p 1−π + p log p π.
+Put ∆p = pε(t)−ε = (π−ε)(1−e−Λt) = κ+t+O(t1+α+t2), andsetg(p) = −p log p. Theregular
+18
+
+--- Page 19 ---
+10−9 10−8 10−7 10−6 10−5 10−4 10−3 10−2 10−1
+Refresh time t
+0
+5
+10
+15
+20
+Entropy restoration power [S(ρt) − S(ρ0)]/t
+(a) Soft-support logarithmic cutoff (Ex. 8.4)
+ε = 0 (rank-deficient)
+ε = 10−8
+ε = 10−6
+ε = 10−4
+ε = 10−2
+10−12 10−10 10−8 10−6 10−4 10−2
+Refresh time t (with ε(t) = tα)
+0.2
+0.4
+0.6
+0.8
+1.0
+Ptα(t)/[kBTκ + log(1/t)]
+(b) Faithful-family exponent saturation (Thm. 8.5)
+α = 0.25 (limit 0.25)
+α = 0.5 (limit 0.5)
+α = 1 (limit 1)
+α = 1.5 (limit 1)
+α = 2 (limit 1)
+Figure 1: (a) Exact two-level soft-boundary crossover from Example 8.2 (kBT = γ = 1):
+any fixed full-rank floor ε > 0 replaces the log(1/t) divergence by a finite plateau of height
+(1 −ε) log 1−ε ε ≈ log(1/ε), while ε = 0 retains the rank-boundary singularity. (b) Faithful-
+family exponent saturation from Theorem 8.3 (κ+ = 0.35, κ− = 0.65): choosing faithful states
+φtα at refresh time t yields Ptα(t)/[kBTκ+ log(1/t)] → min{α, 1}, recovering the full singular
+coefficient whenever α≥ 1.
+parts contribute O(∆p)/t = O(1), while g(ε + ∆p) −g(ε) splits cleanly: (i) for 0 < α < 1,
+∆p = o(ε) and Taylor expansion gives (− log ε− 1)∆p + O((∆p)2/ε) = ακ+t log(1/t) + O(t);
+(ii) for α = 1, g((1 + κ+)t) −g(t) = κ+t log(1/t) + O(t); (iii) for α > 1, ε = tα ≪ ∆p
+and tα log(1/t) = o(t), so g(ε + ∆p) −g(ε) = κ+t log(1/t) + O(t). Dividing by t proves (73)
+(illustrated in Figure 1(b)).
+Corollary 8.4 (Faithful physical ambient state and conditional boundary). Let ω be a faithful
+normal vacuum or KMS restriction on a local von Neumann algebra M, and let P ∈M be a
+nontrivial projection satisfying Murray–von Neumann equivalence P ∼Q = 1−P (which holds
+automatically for every nontrivial projection in a σ-finite type III local factor). Then the filtered
+preparation ωP (x) = ω(PxP )/ω(P ) is normal with support P (hence nonfaithful on M), while
+ωP,ε = (1−ε)ωP +εχQ is faithful for every ε> 0 and corner-faithful χQ on QMQ. Choosing a
+partial isometry V ∈M with V∗V = P,VV∗ = Q and setting χQ(x) = ωP (V∗xV ) implements
+Theorem 8.3 inside the folium of ω. The ε = 0 conditional target remains nonfaithful, and the
+success probability and work cost of filtering remain separate ledger inputs.
+9 Uniform regulator families and the split-regulated AQFT
+interface
+For each regulator label n, let (ρn,Hn,Ln) be a finite-dimensional maintenance datum
+with Pn = supp ρn, an = Tr[(1 −Pn)Ln(ρn)], and exact-refresh power Πn(t) = [Fn(ρn) −
+Fn(etLnρn)]/t.
+Hypothesis 9.1 (Uniform boundary expansion). There exist t0 > 0, a bounded real sequence
+(cn), and a function r(t) ↓ 0 as t↓ 0 such that |Πn(t) −kBTan log(1/t) −cn|≤r(t) for all n
+and all 0 <t<t0.
+Theorem 9.2 (Joint regulator–refresh criterion). Under Hypothesis 9.1, if tn ↓ 0, then
+Πn(tn) = kBTan log(1/tn) + O(1). Hence Πn(tn) →∞ iff an log(1/tn) →∞; the singular
+term vanishes iff an log(1/tn) → 0; and if an log(1/tn) →λ∈ (0,∞), the singular contribution
+19
+
+--- Page 20 ---
+converges to kBTλ while convergence of Πn(tn) additionally requires convergence of cn. In
+particular, if an = e−αn+o(n) and log(1/tn) = eγn+o(n) (α> 0, γ ≥ 0), the singular term scales
+as kBT exp[−(α−γ)n + o(n)].
+Proof. Evaluate Hypothesis 9.1 at t = tn; boundedness of (cn) and r(tn) → 0 yield all claims.
+(Note that this refresh-exponent subtraction is distinct from fixed-latency exponent transmu-
+tation in dual-rail SSH models [2, 25].)
+For local inclusions O1,n ⋐ O2,n in a Haag–Kastler net, the split property [26, 27, 28]
+gives an intermediate type I∞ factor A(O1,n) ⊂ Nn ⊂ A(O2,n). Because Nn ≃ B(Kn)
+is infinite-dimensional, importing (2) requires declaring a split-corner maintenance datum:
+(O1,n ⋐ O2,n,Nn), a finite-rank projection en ∈Nn defining the matrix corner Cn = enNnen,
+target/dynamical data (ρn,Pn,Hn,Ln) on Cn, and a thermodynamic ledger.
+Theorem 9.3 (Conditional split-regulated survival interface). If a sequence of split-corner
+data satisfies Hypothesis 9.1 and tn ↓ 0, its diagonal rank-boundary power is governed by
+Λn = an log(1/tn) with an = TrCn[(en −Pn)Ln(ρn)], and Theorem 9.2 applies. No conclusion
+about Λn follows from the split property, finite split entropy, or static recoverability [29] alone;
+in particular, for a faithful continuum target φ, Proposition 2.1 forces aΦ(φ) = 0, so any
+nonzero corner limit is not established as an intrinsic support singularity of φ without an
+additional bridge theorem.
+Remark 9.4 (Operational scope and audit falsifiers). Theorem 9.3 and Hypothesis 9.1 serve
+as an audit interface rather than an unconditional continuum survival claim: pointwise On(1)
+bounds fail under growing regular terms; norm convergence of regulated states does not control
+an if supports or generators vary; type I∞ factors are not finite-dimensional; full support does
+not by itself guarantee modular differentiability (cf. spectral-gap theory for faithful QMS [30]);
+static CMI recoverability [29] does not fix dynamical GKLS leakage; and the fresh-cell ledger
+is not automatically the minimum work of an arbitrary autonomous controller.
+10 Formal verification, zero-float audit, and numerical diag-
+nostics
+Every proof in Sections 2–8 is analytic. To eliminate sign, parity, convention, and algebraic-
+envelope errors, Version 2 pairs the manuscript with a three-layer reproducible verification
+artifact archived at https://github.com/lluiseriksson/faithfulness-rapid-mainten
+ance-singularity-v2 (tag v1.0.0, MIT license):
+1. Standalonezero-MathlibLean4.36.0formalization(lean/FaithfulnessMaintenance.lean
+and lean/AuditAxioms.lean). Compiled with lean -DwarningAsError=true with zero
+external imports, zero sorry, zero warnings, zero native_decide, and zero custom
+axioms across 36 audited declarations (each depending only on {} or standard Lean
+kernel axioms [propext, Quot.sound]). Specifically, the formalization machine-checks:
+• Cuntz-corner relations P + Q = 1,P 2 = P,Q2 = Q,PQ = QP = 0,V 2 = 0,V∗V =
+P,VV∗ = Q and commutant fixing L(x) = 0 (Theorem 3.1);
+• Concrete 4×4 two-mode CAR algebra confirming r = (P−Q)c∈Ra is odd, untwisted
+2LD(c)01 = −4Γ+ ̸= 0, parity-twisted Lgr D(c) = 0 identically, Lgr D(X) = LD(X) on all
+even X, and Klein decoupling UKcUK = 1 ⊗σ− (Lemma 5.1, Theorem 5.3);
+• Signed-Dirac vs. positive-energy spectral weight gap and factor-of-2 overcount (Re-
+mark 6.1);
+20
+
+--- Page 21 ---
+• Abstract associative-algebra Møller inverse (1 + G0R)(1 −GλR) = 1 and exact O(λ2)
+forward (+S0R1S0R2) vs. backward (+S0R2S0R1) causal scattering cross terms (The-
+orem 7.1);
+• Exact polynomial envelopes 1 + 3x + 2x2 = (1 + x)(1 + 2x), 5(1 + x) + 4(1 + 3x +
+2x2) ≤ 9(1 + x)2, and 5 + 4(1 + 2x) ≤ 9(1 + x) for x ≥ 0 (Theorems 6.3 and 7.4),
+saturation min(a, 1) bounds (Theorem 8.3), and the Zeno double-commutator identity
+−Ψ0([V, [V,Q]]) = 2Ψ0(VQV ) (Proposition 6.10).
+2. AST-audited zero-float exact SymPy suite (python/verify_zero_float.py and
+tests/test_verify_zero_float.py). Passes pytest -W error (6/6 tests) with an au-
+tomated AST check verifying zero floating-point literals, zero float() calls, and zero
+numerical-library imports. Symbolically verifies: (a) Theorem 3.1 exact 2 × 2 orbit and
+invariance; (b) exact 3-mode 8 × 8 Jordan–Wigner CAR algebra proving [c,V ] = 0
+while {r,V} = 0 for r = (P −Q)c ∈ Ra, plus the Klein unitary intertwining identity
+UK(Φ ˆ⊗ id)(X)UK = (Φ ⊗ id)(UKXUK) across all 16 basis elements of M4 for arbitrary
+symbolic (v, ¯v,z); (c)exact 4×4 DiracprojectoralgebraDR(p) = EpΠ+−EpΠ−, antipodal
+50/50 split Π+(σ) + Π+(−σ) = I4, and complex Lamb-shift cancellation in (46) (confirm-
+ing that the unconjugated v1 formula fails whenever ∆ ̸= 0); (d) exact nonperturbative
+4×4 discrete causal-chain Møller scattering confirming sfwd 1+2 = sfwd 1 sfwd 2 , sbwd 1+2 = sbwd 2 sbwd 1 ,
+and sbwd 1+2 ̸= sbwd 1 sbwd 2 ; and (e) Theorem 8.1 exact symbolic entropy-slope trace identity.
+3. Separated numerical diagnostics and vector figures (python/make_figures.py
+and data/diagnostic_report.json). Strictly separated from the zero-float verifier (seed
+20261206), generates Figures 1 and 2 and checks: (a) soft-boundary plateaux at t = 10−9
+within relative error 2.6 × 10−3 (ε = 10−8) down to 3.2 × 10−8 (ε = 10−2); (b) compact
+massless Dirac datum (54) at Ω = 1,R = 1/2: ˆbR(Ω) = 0.05437047915 > 0, sinc lower
+bound sin(1/2)/(1/2) = 0.9588510772, on-shell density JgR(Ω) = 9.379 × 10−12 > 0,
+and exact factor-of-2 discrepancy under hR; (c) exact 2D complex ODE embedding for
+an exponential kernel with nonzero Lamb shift (Γ = 1.2435, ∆ = −0.3627, λ = 0.05):
+the exact cb proxy 5|vλ −vD| + 2|zλ −zD| stays strictly below the Theorem 6.3 bound
+9λ2M1(1 + M0τ)2 across [0, 3] (peak ratio 0.3704); and (d) short-time Zeno quadratic
+scaling zλ(λ2t)/(λ2C<(0)t2) = 0.999980.
+11 Discussion and novelty boundary
+The central conclusion is now algebraic, graded-CAR microscopic, concrete all-time, back-
+ground covariant, and formally audited. On every σ-finite properly infinite factor, Theo-
+rem 3.1 realizes the exact kBTκ+ log(1/t) + O(1) Araki-relative-entropy singularity without
+traces or split regulators. In the relativistic charged Dirac field, the same QMS arises both
+from localized thermal probe collisions on A(O) (Theorem 4.1) and from one autonomous
+Dirac KMS reservoir on the full graded field algebra F(O) ≃Na ˆ⊗Rgr a via the parity-twisted
+GKLS generator Lgr D (Theorem 5.3), with exact Klein cb-isometry (Lemma 5.1), nonasymp-
+totic signed-Dirac Volterra control with universal constant 9 (Theorem 6.3), unconditional
+O(|λ|) all-time control for the explicit compact datum gR (Theorem 6.7), conditional O(λ2)
+refinement (Theorem 6.9), and an unbounded-bath fixed-coupling Zeno obstruction (Propo-
+sition 6.10). On curved globally hyperbolic spin spacetimes, past-to-future relative Cauchy
+scattering obeys exact causal factorization (Theorem 7.1), while strict locality forbids exact
+one-particle rank one (Proposition 7.2) and introduces the linear-|λ| Feshbach correction of
+Theorem 7.4. Finally, Proposition 3.3 rules out the rank-boundary mechanism at any fixed
+faithful vacuum or KMS state, whereas Theorems 8.1 and 8.3 and Corollary 8.4 identify the
+21
+
+--- Page 22 ---
+10−1 100 101
+Frequency ω (units Ω = 1, R = 1/2)
+10−18
+10−15
+10−12
+10−9
+10−6
+10−3
+100
+Spectral density JgR(ω)
+(a) Compact Dirac datum gR (Def. 6.4, Lem. 6.5)
+Signed DR: JgR(ω) = cRω10| ̂bR(ω)|2
+Erroneous hR: 2JgR(ω) (overcounts Π − )
+Threshold law ∝ ω10
+On-shell Ω = 1: JgR(Ω) = 9.379e − 12 > 0
+0.0 0.5 1.0 1.5 2.0 2.5 3.0
+Van Hove time τ = λ2t (λ = 0.05, Δ ≠ 0)
+10−3
+10−2
+10−1
+Error / rigorous upper bound
+(b) Finite-coupling Volterra error vs. Thm. 6.2
+Exact 5|vλ − vD| + 2|zλ − zD| (Δ ≠ 0)
+Theorem 6.2 bound 9λ2M1(1 + M0τ)2
+Amplitude defect |vλ(τ) − vD(τ)|
+Figure 2: (a) Explicit compact massless Dirac form factor gR (Definition 6.5, Lemma 6.6, Ω =
+1,R = 1/2): exact signed-Dirac spectral density JgR(ω) = cRω10|ˆbR(ω)|2 exhibiting the ω10
+threshold law and strict on-shell positivity JgR(Ω) > 0, contrasted with the erroneous positive-
+energy hR curve that overcounts by an exact factor of 2. (b) Exact complex-Lamb-shift
+Volterra dynamics (Γ = 1.2435, ∆ = −0.3627,λ = 0.05) verifying that 5|vλ −vD| + 2|zλ −zD|
+obeys the tightened Theorem 6.3 envelope 9λ2M1(1 + M0τ)2 uniformly on [0, 3].
+exact state-space cutoff, the faithful vanishing-floor saturation exponent min{α, 1}, and the
+conditional physical-folium corridor.
+The remaining boundaries are explicitly delimited: the concrete all-time bound applies
+to the selected-mode CAR model (54) (polynomially decaying nonanalytic profiles may yield
+weaker coupling powers [31]); the O(λ2) all-time upgrade (Theorem 6.9), the stationary Fes-
+hbach bridge (Theorem 7.4), and split-corner survival (Theorem 9.3) remain explicitly con-
+ditional on their stated analytic hypotheses; and background covariance does not select a
+compact coupling κ, static potential, or filtering apparatus from the spacetime metric alone.
+References
+[1] Michael R. Grace and Saikat Guha. Perturbation theory for quantum information. In
+IEEE Information Theory Workshop (ITW), pages 500–505, 2022. Expanded version
+arXiv:2106.05533.
+[2] LluisEriksson. Supportleakagemakesrapidquantummaintenancesingular: Softspectral
+filters and exponent transmutation in dual-rail SSH codes, 2026. AIRR record ARR-2026-
+2PYSR8HXMA8RD8RV, https://airr.science/papers/ARR-2026-2PYSR8HXMA8RD
+8RV/.
+[3] Huzihiro Araki. Relative entropy of states of von Neumann algebras. Publications of the
+Research Institute for Mathematical Sciences, 11(3):809–833, 1976.
+[4] Benedikt M. Reible. Monotonicity of the relative entropy and the two-sided Bogoliubov
+inequality in von Neumann algebras, 2025. arXiv:2501.04564.
+[5] Vittorio Gorini, Andrzej Kossakowski, and E. C. George Sudarshan. Completely positive
+dynamical semigroups of N-level systems. Journal of Mathematical Physics, 17(5):821–
+825, 1976.
+22
+
+--- Page 23 ---
+[6] Göran Lindblad. On the generators of quantum dynamical semigroups. Communications
+in Mathematical Physics, 48(2):119–130, 1976.
+[7] Lluis Eriksson. Exact stabilization by additive GKLS control is impossible at a leaky
+boundary, 2026. AIRR record ARR-2026-4GJP1XS78A95XS6H, https://airr.scien
+ce/papers/ARR-2026-4GJP1XS78A95XS6H/.
+[8] Fumio Hiai. Quantum f-divergences in von Neumann algebras I: Standard f-divergences.
+Journal of Mathematical Physics, 59(10):102202, 2018.
+[9] Yuichiro Kitajima. Local operations and completely positive maps in algebraic quantum
+field theory. In Reality and Measurement in Algebraic Quantum Theory, pages 83–95.
+Springer, 2018.
+[10] Herbert Spohn. Entropy production for quantum dynamical semigroups. Journal of
+Mathematical Physics, 19(5):1227–1230, 1978.
+[11] Claudio Dappiaggi, Giuseppe Ruzzi, and Ezio Vasselli. Aharonov–Bohm superselection
+sectors. Letters in Mathematical Physics, 110:3243–3278, 2020.
+[12] Stéphane Attal and Yan Pautrat. From repeated to continuous quantum interactions.
+Annales Henri Poincaré, 7:59–104, 2006.
+[13] Sébastien Andréys. Repeated interaction processes in the continuous-time limit, applied
+to quadratic fermionic systems. Annales Henri Poincaré, 21:115–154, 2020.
+[14] Christopher J. Fewster and Rainer Verch. Quantum fields and local measurements. Com-
+munications in Mathematical Physics, 378:851–889, 2020.
+[15] E. Brian Davies. Markovian master equations. Communications in Mathematical Physics,
+39(2):91–110, 1974.
+[16] E. Brian Davies. Markovian master equations. II. Mathematische Annalen, 219(2):147–
+158, 1976.
+[17] Huzihiro Araki. On quasifree states of CAR and Bogoliubov automorphisms. Publications
+of the Research Institute for Mathematical Sciences, 6(3):385–442, 1970.
+[18] Koenraad M. R. Audenaert. A sharp continuity estimate for the von Neumann entropy.
+Journal of Physics A: Mathematical and Theoretical, 40(28):8127–8136, 2007.
+[19] Marco Merkli and Shannon Starr. A resonance theory for open quantum systems
+with time-dependent dynamics. Journal of Statistical Physics, 134:871–898, 2009.
+arXiv:0810.3540.
+[20] Marco Merkli. Quantum Markovian master equations: resonance theory shows validity
+for all time scales. Annals of Physics, 412:167996, 2020. arXiv:1908.01984.
+[21] Romeo Brunetti, Klaus Fredenhagen, and Rainer Verch. The generally covariant locality
+principle—a new paradigm for local quantum field theory. Communications in Mathe-
+matical Physics, 237:31–68, 2003.
+[22] Ko Sanders. The locally covariant Dirac field. Reviews in Mathematical Physics,
+22(4):381–430, 2010.
+[23] Christian Bär. Green-hyperbolic operators on globally hyperbolic spacetimes. Commu-
+nications in Mathematical Physics, 333:1585–1615, 2015.
+23
+
+--- Page 24 ---
+[24] Christian Bär and Alexander Strohmaier. Semi-bounded restrictions of Dirac type oper-
+ators and the unique continuation property. Differential Geometry and its Applications,
+15(2):175–182, 2001.
+[25] Lluis Eriksson. Many-body filling turns soft spectral leakage into a maintenance floor:
+Exact filled-SSH sum rules and an interaction-stable obstruction, 2026. AIRR record
+ARR-2026-6YFENMGGBY9PPBF1, https://airr.science/papers/ARR-2026-6YFEN
+MGGBY9PPBF1/.
+[26] Sergio Doplicher and Roberto Longo. Standard and split inclusions of von Neumann
+algebras. Inventiones Mathematicae, 75:493–536, 1984.
+[27] Christopher J. Fewster. The split property for quantum field theories in flat and curved
+spacetimes. Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg,
+86:153–175, 2016.
+[28] Roberto Longo and Feng Xu. Von Neumann entropy in QFT. Communications in Math-
+ematical Physics, 381:1031–1054, 2021.
+[29] Lluis Eriksson. Split-regularized recoverability in type III AQFT: Conditional expecta-
+tions, split-dependent CMI, and an audit-friendly recoverability contract, 2026. AIRR
+record ARR-2026-3QBZE3EYPV8Y6RPX, https://airr.science/papers/ARR-202
+6-3QBZE3EYPV8Y6RPX/.
+[30] Melchior Wirth. The KMS and GNS spectral gap of quantum Markov semigroups, 2026.
+arXiv:2604.21630.
+[31] Marco Merkli. Dynamics of open quantum systems II, Markovian approximation. Quan-
+tum, 6:616, 2022.
+24

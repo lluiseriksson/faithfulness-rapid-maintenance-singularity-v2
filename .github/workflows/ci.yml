@@ -1,0 +1,40 @@
+name: Verify Lean 4.36 & Zero-Float SymPy
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Compile Lean 4.36.0 and audit axioms
+        run: |
+          cd lean
+          lean --version
+          lean -DwarningAsError=true -o FaithfulnessMaintenance.olean FaithfulnessMaintenance.lean
+          LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean | tee /tmp/axioms.txt
+          ! grep -iE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" /tmp/axioms.txt
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install sympy pytest numpy matplotlib
+
+      - name: Run AST-audited zero-float SymPy test suite
+        run: pytest -W error -v tests/test_verify_zero_float.py
+
+      - name: Verify diagnostic script and figures
+        run: python3 python/make_figures.py
