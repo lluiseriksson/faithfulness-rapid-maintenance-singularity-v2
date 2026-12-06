@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formal verification artifacts, please cite it as below."
 title: "Faithfulness, Not Algebra Type, Controls the Rapid-Maintenance Singularity"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-06"
 authors:
   - family-names: "Eriksson"

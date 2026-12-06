@@ -2,7 +2,7 @@
 
 Companion formal verification, zero-float symbolic audit, and vector figure repository for:
 
-> **Lluis Eriksson**, *Faithfulness, Not Algebra Type, Controls the Rapid-Maintenance Singularity: Graded-CAR Dirac Realizations, Exact Covariant Scattering, Faithful-Family Saturation, and Formal Verification*, Version 2 (6 December 2026).  
+> **Lluis Eriksson**, *Faithfulness, Not Algebra Type, Controls the Rapid-Maintenance Singularity: Graded-CAR Dirac Realizations, Exact Covariant Scattering, Faithful-Family Saturation, and Formal Verification*, Version 2 (6 December 2026, release `v1.0.1`).  
 > Canonical AIRR record: [https://airr.science/papers/ARR-2026-6EVZ1F28PK8YDR6X/](https://airr.science/papers/ARR-2026-6EVZ1F28PK8YDR6X/)
 
 ## Repository Layout
